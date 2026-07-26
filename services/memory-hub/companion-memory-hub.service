@@ -1,0 +1,23 @@
+[Unit]
+Description=Kaltsit Companion Memory Hub
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/companion-memory-hub
+ExecStartPre=/bin/sh -c '/usr/sbin/iptables -C INPUT -i tailscale0 -p tcp --dport 9092 -j ACCEPT 2>/dev/null || /usr/sbin/iptables -I INPUT 1 -i tailscale0 -p tcp --dport 9092 -j ACCEPT'
+ExecStartPre=/bin/sh -c '/usr/sbin/iptables -C INPUT -s 192.168.16.0/20 -p tcp --dport 9092 -j ACCEPT 2>/dev/null || /usr/sbin/iptables -I INPUT 1 -s 192.168.16.0/20 -p tcp --dport 9092 -j ACCEPT'
+ExecStartPre=/bin/sh -c '/usr/sbin/iptables -C INPUT -s 192.168.0.0/20 -p tcp --dport 9092 -j ACCEPT 2>/dev/null || /usr/sbin/iptables -I INPUT 1 -s 192.168.0.0/20 -p tcp --dport 9092 -j ACCEPT'
+ExecStart=/usr/bin/python3 /opt/companion-memory-hub/memory_hub.py --host 0.0.0.0 --port 9092 --db /opt/companion-memory-hub/memory.db --token-file /opt/companion-memory-hub/token
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/companion-memory-hub
+
+[Install]
+WantedBy=multi-user.target

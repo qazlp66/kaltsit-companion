@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: file:; media-src 'self' file: blob:; style-src 'self'; script-src 'self' file:; connect-src 'self' https: wss:">
+  <title>凯尔希 · Agent 工作台</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./workbench.css">
+</head>
+<body>
+  <main class="panel workbench-panel">
+    <div class="scene-art" aria-hidden="true"></div>
+    <div class="scene-scan" aria-hidden="true"></div>
+    <header>
+      <div class="brand-mark" aria-hidden="true"><i></i><b></b></div>
+      <div class="identity">
+        <span class="pulse" aria-hidden="true"></span>
+        <div>
+          <span class="terminal-label">RHODES MEDICAL / AGENT COMMAND WORKBENCH</span>
+          <div class="name-row"><strong>凯尔希</strong><span>KAL'TSIT</span><em>完整对话</em></div>
+          <small id="status">正在连接 Hermes...</small>
+        </div>
+      </div>
+      <div class="header-tools">
+        <button id="toggle-workbench-nav" aria-pressed="false" title="折叠资源栏">资源</button>
+        <button id="toggle-workbench-inspector" aria-pressed="false" title="折叠控制栏">控制</button>
+      </div>
+      <div class="window-actions">
+        <button id="minimize" title="隐藏" aria-label="隐藏窗口"><i></i></button>
+        <button id="close" title="关闭" aria-label="关闭窗口">×</button>
+      </div>
+    </header>
+
+    <div id="workbench-shell" class="workbench-shell">
+      <aside id="workbench-nav" class="workbench-nav" aria-label="工作台资源">
+        <div class="rail-title"><span class="terminal-label">RESOURCE INDEX</span><strong>工作资源</strong></div>
+        <nav class="rail-tabs" aria-label="资源分类">
+          <button class="active" data-workbench-tab="sessions"><small>01</small><span>会话</span></button>
+          <button data-workbench-tab="tasks"><small>02</small><span>任务</span></button>
+          <button data-workbench-tab="files"><small>03</small><span>文件</span></button>
+          <button data-workbench-tab="memory"><small>04</small><span>记忆</span></button>
+          <button data-workbench-tab="presets"><small>05</small><span>预设</span></button>
+        </nav>
+        <section class="rail-content active" data-workbench-panel="sessions">
+          <div class="rail-actions"><button id="new-session">＋ 新会话</button><button id="search-sessions">⌕</button></div>
+          <div id="session-list" class="resource-list"><button class="active"><span>当前通信</span><small>刚刚</small></button></div>
+        </section>
+        <section class="rail-content" data-workbench-panel="tasks"><p class="empty-state">工具任务会在此归档。</p></section>
+        <section class="rail-content" data-workbench-panel="files"><p class="empty-state">拖入附件或执行文件任务。</p></section>
+        <section class="rail-content" data-workbench-panel="memory">
+          <button class="scope-chip">共享核心</button><button class="scope-chip">任务私有</button><button class="scope-chip">RP 私有</button>
+        </section>
+        <section class="rail-content" data-workbench-panel="presets"><p class="empty-state">工作区、RP 与工具预设。</p></section>
+        <div id="left-resize" class="column-resize" role="separator" tabindex="0" aria-label="调整资源栏宽度"></div>
+      </aside>
+
+      <section id="workbench-conversation" class="workbench-conversation" aria-label="Agent 对话工作区">
+        <div class="workspace-title">
+          <div><span class="terminal-label">ACTIVE AGENT CHANNEL</span><strong>通信与执行时间线</strong></div>
+          <div class="route-state"><span id="route-label">HERMES AGENT</span><span class="channel-state">SECURE LINK</span></div>
+        </div>
+        <section id="messages" class="messages" aria-live="polite" aria-label="通信记录">
+          <article class="message assistant"><span>完整工作台已连接。这里支持持久会话、复杂工具、语音任务、文件与记忆管理。</span></article>
+        </section>
+        <section id="tool-timeline" class="tool-timeline" aria-live="polite" aria-label="工具执行记录"></section>
+        <section class="call-strip" id="call-strip" aria-label="连续语音通话">
+          <button id="call" class="call-button" title="开始通话" aria-label="开始通话"><i></i></button>
+          <div class="call-copy"><span class="terminal-label">VOICE AGENT CHANNEL</span><strong id="call-state">开始通话</strong><small id="transcript">可通过语音发起聊天与复杂工具任务</small></div>
+          <label class="microphone-picker" title="选择语音输入设备"><small>MIC INPUT</small><select id="microphone-select" aria-label="选择麦克风"><option>正在检测麦克风…</option></select></label>
+          <button id="background-voice" class="icon-button" aria-pressed="false" title="后台持续监听"><small>BG</small><span>后台</span></button>
+          <button id="speaker" class="icon-button active" aria-pressed="true" title="语音播报"><small>TTS</small><span>朗读</span></button>
+        </section>
+        <section class="quick-actions" aria-label="Agent 快捷操作">
+          <button id="vision"><small>VISION</small><span>看屏</span></button>
+          <button id="remember"><small>MEMORY</small><span>记忆</span></button>
+          <button id="mode-toggle"><small>MODE</small><span>任务模式</span></button>
+          <button id="stop-generation" hidden><small>STOP</small><span>停止</span></button>
+          <button id="retry-last"><small>RETRY</small><span>重试</span></button>
+          <button id="clear-history"><small>CLEAR</small><span>清空</span></button>
+          <button id="proactive-now"><small>HELLO</small><span>立即主动</span></button>
+        </section>
+        <form id="composer">
+          <div class="composer-tools"><button type="button" id="attach-file" title="添加附件">＋</button><button type="button" id="insert-template" title="Prompt 模板">⌁</button></div>
+          <label class="sr-only" for="input">输入消息</label>
+          <textarea id="input" rows="2" maxlength="8000" placeholder="向 Agent 发送消息或工具任务，Enter 发送，Shift+Enter 换行"></textarea>
+          <button id="send" type="submit"><small>SEND</small><span>执行</span></button>
+        </form>
+      </section>
+
+      <aside id="workbench-inspector" class="workbench-inspector" aria-label="Agent 控制与设置">
+        <div class="rail-title"><span class="terminal-label">CONTROL INSPECTOR</span><strong>运行控制</strong></div>
+        <nav class="inspector-tabs" aria-label="控制分类">
+          <button class="active" data-inspector-tab="run">运行</button>
+          <button data-inspector-tab="voice">语音</button>
+          <button data-inspector-tab="memory">记忆</button>
+          <button data-inspector-tab="proactive">主动</button>
+          <button data-inspector-tab="customize">自定义</button>
+        </nav>
+        <section class="inspector-content active" data-inspector-panel="run">
+          <label>任务路由<select id="task-route"><option value="hermes-agent">始终 Agent</option><option value="auto">自动</option><option value="chat-only">仅聊天</option></select></label>
+          <label>语音路由<select id="voice-route"><option value="auto">自动</option><option value="always-agent">始终 Agent</option><option value="chat-only">仅聊天</option></select></label>
+          <div class="status-grid"><span>Agent API<b id="agent-api-state">检测中</b></span><span>工具事件<b id="tool-stream-state">待命</b></span></div>
+          <button id="cancel-active-task" class="danger-action">取消当前任务</button>
+        </section>
+        <section class="inspector-content" data-inspector-panel="voice">
+          <label>停顿提交（毫秒）<input id="voice-silence" type="range" min="300" max="2000" step="50"></label>
+          <label>噪声门<input id="voice-noise-gate" type="range" min="0.005" max="0.08" step="0.001"></label>
+          <label>TTS 语速<input id="voice-speed" type="range" min="0.8" max="1.2" step="0.01"></label>
+          <label>进度播报<select id="progress-speech"><option value="final-only">只读最终答案</option><option value="key-progress">关键进度＋最终</option><option value="all-safe">全部安全摘要</option></select></label>
+          <button id="background-voice-settings">后台持续监听</button><button id="speaker-settings">自动朗读</button>
+          <p class="inspector-note">ASR、停顿、插话和音色参数将在高级设置中保存到当前 Profile。</p>
+        </section>
+        <section class="inspector-content" data-inspector-panel="memory"><div id="injected-memory-summary" class="summary-card">共享核心始终注入；私有记忆按相关性检索。</div></section>
+        <section class="inspector-content" data-inspector-panel="proactive">
+          <button id="proactive-toggle" class="setting-toggle active" aria-pressed="true">主动对话</button>
+          <button id="proactive-voice" class="setting-toggle" aria-pressed="false">主动消息自动朗读</button>
+          <label>冷却（分钟）<input id="proactive-cooldown" type="number" min="15" max="360"></label>
+          <label>每日上限<input id="proactive-daily-limit" type="number" min="1" max="12"></label>
+        </section>
+        <section class="inspector-content" data-inspector-panel="customize">
+          <label>界面密度<select id="layout-density"><option value="compact">紧凑</option><option value="standard">标准</option><option value="comfortable">宽松</option></select></label>
+          <label>强调色<input id="accent-color" type="color" value="#b7d532"></label>
+          <label>玻璃透明度<input id="glass-opacity" type="range" min="0.35" max="0.98" step="0.01"></label>
+          <label>背景模糊<input id="glass-blur" type="range" min="0" max="30" step="1"></label>
+          <label>字体缩放<input id="font-scale" type="range" min="0.8" max="1.4" step="0.05"></label>
+          <label>RP 模型<select id="rp-model"><option>MiniMax-M2.7</option><option>gpt-5.5</option><option>gpt-5.6-sol</option></select></label>
+          <label>参数档<select id="parameter-profile"><option>creative</option><option>balanced</option><option>precise</option><option>nsfw_raw</option></select></label>
+          <label>世界书（多选）<select id="worldbook-presets" multiple></select></label>
+          <button id="reset-workbench">恢复推荐设置</button>
+        </section>
+        <div id="right-resize" class="column-resize left" role="separator" tabindex="0" aria-label="调整控制栏宽度"></div>
+      </aside>
+    </div>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

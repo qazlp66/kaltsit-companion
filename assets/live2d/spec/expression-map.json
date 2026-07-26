@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "characterId": "kaltsit-maid-cat-v1",
+  "referenceSheet": "../expressions/expression-sheet-v1.png",
+  "note": "These PNGs are visual rigging references, not exported Cubism .exp3.json files.",
+  "expressions": [
+    {
+      "id": "happy",
+      "label": "开心",
+      "reference": "../expressions/01-happy.png",
+      "recipe": {
+        "ParamMouthForm": 1,
+        "ParamMouthOpenY": 0.35,
+        "ParamBrowLY": 0.25,
+        "ParamBrowRY": 0.25
+      }
+    },
+    {
+      "id": "angry",
+      "label": "生气",
+      "reference": "../expressions/02-angry.png",
+      "recipe": {
+        "ParamMouthForm": -0.65,
+        "ParamMouthOpenY": 0.12,
+        "ParamBrowLY": -0.8,
+        "ParamBrowRY": -0.8,
+        "ParamEarL": -0.35,
+        "ParamEarR": -0.35
+      }
+    },
+    {
+      "id": "shy",
+      "label": "害羞",
+      "reference": "../expressions/03-shy.png",
+      "artMeshOpacity": {
+        "Blush_L": 1,
+        "Blush_R": 1
+      },
+      "recipe": {
+        "ParamMouthForm": 0.25,
+        "ParamEyeBallX": -0.35,
+        "ParamEyeBallY": -0.15
+      }
+    },
+    {
+      "id": "aggrieved",
+      "label": "委屈",
+      "reference": "../expressions/04-aggrieved.png",
+      "artMeshOpacity": {
+        "Tears_L": 1,
+        "Tears_R": 1
+      },
+      "recipe": {
+        "ParamMouthForm": -0.45,
+        "ParamBrowLY": 0.6,
+        "ParamBrowRY": 0.6,
+        "ParamEarL": -0.7,
+        "ParamEarR": -0.7
+      }
+    },
+    {
+      "id": "surprised",
+      "label": "惊讶",
+      "reference": "../expressions/05-surprised.png",
+      "recipe": {
+        "ParamMouthForm": 0,
+        "ParamMouthOpenY": 0.75,
+        "ParamEyeLOpen": 1.2,
+        "ParamEyeROpen": 1.2,
+        "ParamBrowLY": 0.8,
+        "ParamBrowRY": 0.8
+      }
+    },
+    {
+      "id": "shadow",
+      "label": "黑脸/阴影",
+      "reference": "../expressions/06-shadow.png",
+      "artMeshOpacity": {
+        "Face_Shadow_Expression": 1
+      },
+      "recipe": {
+        "ParamMouthForm": -0.5,
+        "ParamEyeLOpen": 0.65,
+        "ParamEyeROpen": 0.65,
+        "ParamAccentGlow": 0.05
+      }
+    },
+    {
+      "id": "heart-eyes",
+      "label": "爱心眼",
+      "reference": "../expressions/07-heart-eyes.png",
+      "artMeshOpacity": {
+        "Eye_L_Heart": 1,
+        "Eye_R_Heart": 1
+      },
+      "recipe": {
+        "ParamMouthForm": 0.85,
+        "ParamMouthOpenY": 0.28,
+        "ParamAccentGlow": 0.85
+      }
+    },
+    {
+      "id": "closed-eye-smile",
+      "label": "闭眼笑",
+      "reference": "../expressions/08-closed-eye-smile.png",
+      "recipe": {
+        "ParamEyeLOpen": 0,
+        "ParamEyeROpen": 0,
+        "ParamMouthForm": 1,
+        "ParamMouthOpenY": 0.3
+      }
+    },
+    {
+      "id": "special-mode",
+      "label": "特殊模式",
+      "reference": "../expressions/09-special-mode.png",
+      "artMeshOpacity": {
+        "Eye_L_Glow": 1,
+        "Eye_R_Glow": 1,
+        "Throat_Gem_Glow": 1
+      },
+      "recipe": {
+        "ParamAccentGlow": 1,
+        "ParamEyeLOpen": 1,
+        "ParamEyeROpen": 1
+      }
+    }
+  ],
+  "resetRule": "Every expression file must explicitly reset all modified parameters and optional ArtMesh opacities when switching."
+}

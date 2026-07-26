@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "characterId": "kaltsit-maid-cat-v1",
+  "referenceSheet": "../variants/costume-prop-sheet-v1.png",
+  "note": "Visibility-toggle plan for Cubism authoring. Approved turnarounds and front-view RGBA extractions are design references, not cut PSD textures.",
+  "variants": [
+    {
+      "id": "default-maid",
+      "label": "默认女仆装",
+      "reference": "../variants/01-default-maid.png",
+      "exclusiveGroup": "costume"
+    },
+    {
+      "id": "medical-work",
+      "label": "医疗工作模式",
+      "reference": "../variants/02-medical-work.png",
+      "exclusiveGroup": "costume",
+      "optionalProp": "Prop_HoloTablet"
+    },
+    {
+      "id": "combat-command",
+      "label": "战斗指挥模式",
+      "reference": "../variants/03-combat-command.png",
+      "exclusiveGroup": "costume",
+      "optionalProp": "Prop_CommandStaff"
+    },
+    {
+      "id": "relaxed-home",
+      "label": "居家休息模式",
+      "reference": "../variants/04-relaxed-home.png",
+      "exclusiveGroup": "costume",
+      "optionalProp": "Prop_TeaCup"
+    },
+    {
+      "id": "swimsuit",
+      "label": "泳装模式",
+      "reference": "../variants/05-swimsuit.png",
+      "turnaround": "../variants/05-swimsuit-turnaround.png",
+      "exclusiveGroup": "costume",
+      "optionalLayers": [
+        "Swimsuit_Top",
+        "Swimsuit_Bottom",
+        "Swimsuit_WaistStraps",
+        "Swimsuit_ThighStrap",
+        "Swimsuit_Sandals"
+      ],
+      "optionalProp": "Prop_SwimsuitPouch",
+      "hiddenAreaPaint": [
+        "胸口与肩带下完整皮肤",
+        "腰带与侧袋下完整腰胯",
+        "腿环下完整大腿",
+        "凉鞋带下完整脚背"
+      ]
+    },
+    {
+      "id": "cheongsam-evening",
+      "label": "礼服旗袍模式",
+      "reference": "../variants/06-cheongsam.png",
+      "turnaround": "../variants/06-cheongsam-turnaround.png",
+      "exclusiveGroup": "costume",
+      "optionalLayers": [
+        "Cheongsam_Body",
+        "Cheongsam_SlitPanel",
+        "Cheongsam_LimeLining",
+        "Cheongsam_SleeveL",
+        "Cheongsam_SleeveR",
+        "Cheongsam_HemEmbroidery"
+      ],
+      "optionalProp": "Prop_CheongsamTassels",
+      "hiddenAreaPaint": [
+        "领口与胸前镂空下完整皮肤",
+        "独立袖下完整上臂",
+        "高开衩下完整腿部",
+        "流苏与盘扣下完整裙面"
+      ]
+    }
+  ],
+  "cubismRules": [
+    "Costumes are mutually exclusive visibility groups.",
+    "Props use independent on/off parameters.",
+    "Props must not cover face, mouth, torso center, or required hit areas.",
+    "Default-maid remains the fallback when a variant is unavailable."
+  ]
+}

@@ -1,0 +1,5 @@
+name: kaltsit-companion-bridge
+version: 0.1.0
+description: "Local read-only bridge descriptor for the standalone Kaltsit companion."
+author: gxy
+kind: backend

@@ -1,0 +1,7 @@
+name: astrbot_plugin_companion_memory_bridge
+display_name: 凯尔希跨端分区记忆
+desc: 让 AstrBot 与凯尔希桌宠共享核心记忆，同时隔离 QQ、任务和 RP 私有记忆。
+version: 1.0.0
+author: qazlp66
+repo: local
+astrbot_version: ">=4.24"

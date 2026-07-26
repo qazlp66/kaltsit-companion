@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "characterId": "kaltsit-maid-cat-v1",
+  "parameters": [
+    {"id": "ParamAngleX", "min": -30, "default": 0, "max": 30, "required": true},
+    {"id": "ParamAngleY", "min": -30, "default": 0, "max": 30, "required": true},
+    {"id": "ParamAngleZ", "min": -30, "default": 0, "max": 30, "required": true},
+    {"id": "ParamBodyAngleX", "min": -10, "default": 0, "max": 10, "required": true},
+    {"id": "ParamBodyAngleY", "min": -10, "default": 0, "max": 10, "required": false},
+    {"id": "ParamBodyAngleZ", "min": -10, "default": 0, "max": 10, "required": true},
+    {"id": "ParamEyeLOpen", "min": 0, "default": 1, "max": 1, "required": true},
+    {"id": "ParamEyeROpen", "min": 0, "default": 1, "max": 1, "required": true},
+    {"id": "ParamEyeBallX", "min": -1, "default": 0, "max": 1, "required": true},
+    {"id": "ParamEyeBallY", "min": -1, "default": 0, "max": 1, "required": true},
+    {"id": "ParamBrowLY", "min": -1, "default": 0, "max": 1, "required": true},
+    {"id": "ParamBrowRY", "min": -1, "default": 0, "max": 1, "required": true},
+    {"id": "ParamMouthOpenY", "min": 0, "default": 0, "max": 1, "required": true},
+    {"id": "ParamMouthForm", "min": -1, "default": 0, "max": 1, "required": true},
+    {"id": "ParamBreath", "min": 0, "default": 0, "max": 1, "required": true},
+    {"id": "ParamEarL", "min": -1, "default": 0, "max": 1, "required": false},
+    {"id": "ParamEarR", "min": -1, "default": 0, "max": 1, "required": false},
+    {"id": "ParamAccentGlow", "min": 0, "default": 0.15, "max": 1, "required": false}
+  ],
+  "physicsGroups": [
+    {"id": "PhysicsHairFront", "inputs": ["ParamAngleX", "ParamAngleZ"], "priority": 1},
+    {"id": "PhysicsHairSide", "inputs": ["ParamAngleX", "ParamBodyAngleX"], "priority": 1},
+    {"id": "PhysicsCatEars", "inputs": ["ParamAngleX", "ParamAngleZ"], "priority": 2},
+    {"id": "PhysicsSkirt", "inputs": ["ParamBodyAngleX", "ParamBodyAngleZ"], "priority": 2},
+    {"id": "PhysicsLongStrapL", "inputs": ["ParamBodyAngleX", "ParamBodyAngleZ"], "priority": 3},
+    {"id": "PhysicsLongStrapR", "inputs": ["ParamBodyAngleX", "ParamBodyAngleZ"], "priority": 3},
+    {"id": "PhysicsRings", "inputs": ["ParamBodyAngleX", "ParamBodyAngleZ"], "priority": 4}
+  ],
+  "hitAreas": [
+    {"name": "Head", "action": "paw"},
+    {"name": "Body", "action": "touch"},
+    {"name": "Pouch", "action": "work"},
+    {"name": "LeftRing", "action": "stern"},
+    {"name": "RightRing", "action": "stern"}
+  ]
+}

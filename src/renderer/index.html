@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' file: data:; media-src 'self' file:; style-src 'self'; script-src 'self' file:; connect-src 'self' file:">
+  <title>Kaltsit Companion</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main id="pet-shell" aria-label="凯尔希桌宠">
+    <div class="hud-grid" aria-hidden="true"></div>
+    <div class="scanline" aria-hidden="true"></div>
+    <button id="hud-toggle" type="button" aria-pressed="false" aria-label="隐藏桌宠界面" title="隐藏桌宠界面">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 12s3.5-5 9-5 9 5 9 5-3.5 5-9 5-9-5-9-5Z"/>
+        <circle cx="12" cy="12" r="2.5"/>
+        <path class="hud-slash" d="m5 4 14 16"/>
+      </svg>
+    </button>
+    <div id="pet-scale-controls" aria-label="角色缩放">
+      <button id="pet-scale-down" type="button" aria-label="缩小角色">−</button>
+      <button id="pet-scale-reset" type="button" title="重置角色大小"><span id="pet-scale-value">100%</span></button>
+      <button id="pet-scale-up" type="button" aria-label="放大角色">＋</button>
+    </div>
+    <button id="background-voice-status" type="button" aria-pressed="false" title="后台语音未开启">MIC OFF</button>
+
+    <header class="status-card">
+      <div class="identity-block">
+        <span class="terminal-label">RHODES MEDICAL / KAL'TSIT</span>
+        <div class="stage-line">
+          <strong id="stage">冷静</strong>
+          <span id="mode">独立陪伴模式</span>
+        </div>
+      </div>
+      <span id="connection" class="offline">Hermes 离线</span>
+    </header>
+
+    <section id="pet-stage">
+      <div id="pet-scale-layer">
+        <div id="aura"></div>
+        <div id="pet" role="img" aria-label="凯尔希桌宠"></div>
+        <div id="pet-drag-zone" aria-label="拖动桌宠" title="按住角色中部拖动"></div>
+      </div>
+      <p id="bubble">博士。终端之外的时间，也需要被合理安排。</p>
+    </section>
+
+    <section class="phase-copy" aria-label="当前协议">
+      <span class="phase-code">COMPANION LINK</span>
+      <strong>伴随协议</strong>
+      <small>MEDICAL TERMINAL</small>
+    </section>
+
+    <section class="bond-card" aria-label="信赖记录">
+      <div class="bond-head">
+        <div>
+          <span class="terminal-label">TRUST RECORD</span>
+          <span class="bond-title">信赖记录</span>
+        </div>
+        <strong id="trust">0 / 1000</strong>
+      </div>
+      <div class="progress" aria-label="亲密度进度"><i id="progress-fill"></i></div>
+      <div class="vitals">
+        <span><small>MOOD</small>心情 <b id="mood">70</b></span>
+        <span><small>ENERGY</small>精力 <b id="energy">80</b></span>
+      </div>
+    </section>
+
+    <nav class="actions" aria-label="伴随操作">
+      <button id="touch" type="button"><small>CARE</small><span>抚摸</span></button>
+      <button id="feed" type="button"><small>SUPPLY</small><span>补给</span></button>
+      <button id="model" type="button"><small>MODEL</small><span>模型</span></button>
+      <button id="quick-chat" class="primary" type="button"><small>QUICK</small><span>速聊</span></button>
+      <button id="chat" type="button"><small>FULL</small><span>完整</span></button>
+      <button id="hide" type="button"><small>HIDE</small><span>隐藏</span></button>
+    </nav>
+  </main>
+  <script src="./vendor/pixi.min.js"></script>
+  <script src="./vendor/cubism4.min.js"></script>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

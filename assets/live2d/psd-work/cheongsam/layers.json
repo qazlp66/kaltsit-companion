@@ -1,0 +1,127 @@
+{
+  "id": "cheongsam",
+  "source": "D:/ai/kaltsit-companion/assets/live2d/variants/06-cheongsam.png",
+  "width": 280,
+  "height": 1063,
+  "reference": "D:/ai/kaltsit-companion/assets/live2d/psd-work/cheongsam/00_REFERENCE.png",
+  "layers": [
+    {
+      "name": "Body_Remainder",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/cheongsam/01_Body_Remainder.png",
+      "pixels": 6593
+    },
+    {
+      "name": "Torso_Costume",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/cheongsam/02_Torso_Costume.png",
+      "pixels": 13766
+    },
+    {
+      "name": "Skirt_Lower",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/cheongsam/03_Skirt_Lower.png",
+      "pixels": 16439
+    },
+    {
+      "name": "Leg_R",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/cheongsam/04_Leg_R.png",
+      "pixels": 21783
+    },
+    {
+      "name": "Leg_L",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/cheongsam/05_Leg_L.png",
+      "pixels": 20546
+    },
+    {
+      "name": "Shoe_R",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/cheongsam/06_Shoe_R.png",
+      "pixels": 3663
+    },
+    {
+      "name": "Shoe_L",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/cheongsam/07_Shoe_L.png",
+      "pixels": 3115
+    },
+    {
+      "name": "Arm_R",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/cheongsam/08_Arm_R.png",
+      "pixels": 10917
+    },
+    {
+      "name": "Arm_L",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/cheongsam/09_Arm_L.png",
+      "pixels": 10245
+    },
+    {
+      "name": "Hand_R",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/cheongsam/10_Hand_R.png",
+      "pixels": 7977
+    },
+    {
+      "name": "Hand_L",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/cheongsam/11_Hand_L.png",
+      "pixels": 5162
+    },
+    {
+      "name": "Neck",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/cheongsam/12_Neck.png",
+      "pixels": 1323
+    },
+    {
+      "name": "Hair_Back",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/cheongsam/13_Hair_Back.png",
+      "pixels": 20277
+    },
+    {
+      "name": "Hair_Front",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/cheongsam/14_Hair_Front.png",
+      "pixels": 3826
+    },
+    {
+      "name": "Face_Base",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/cheongsam/15_Face_Base.png",
+      "pixels": 13147
+    },
+    {
+      "name": "Ear_R",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/cheongsam/16_Ear_R.png",
+      "pixels": 3547
+    },
+    {
+      "name": "Ear_L",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/cheongsam/17_Ear_L.png",
+      "pixels": 3431
+    },
+    {
+      "name": "Mouth",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/cheongsam/18_Mouth.png",
+      "pixels": 2891
+    },
+    {
+      "name": "Brow_R",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/cheongsam/19_Brow_R.png",
+      "pixels": 1451
+    },
+    {
+      "name": "Brow_L",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/cheongsam/20_Brow_L.png",
+      "pixels": 1463
+    },
+    {
+      "name": "Eye_R",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/cheongsam/21_Eye_R.png",
+      "pixels": 3088
+    },
+    {
+      "name": "Eye_L",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/cheongsam/22_Eye_L.png",
+      "pixels": 3050
+    },
+    {
+      "name": "Accent_Green",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/cheongsam/23_Accent_Green.png",
+      "pixels": 113
+    }
+  ],
+  "compositeExact": true,
+  "hiddenAreasPainted": false,
+  "status": "real-pixel-cut-draft-needs-manual-mask-refinement-and-hidden-area-paint"
+}

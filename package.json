@@ -1,0 +1,67 @@
+{
+  "name": "kaltsit-companion",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Standalone Kal'tsit desktop companion with optional Hermes integration",
+  "author": "qazlp66",
+  "main": "src/main/index.js",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/main/index.js && node --test",
+    "dev": "electron .",
+    "dist": "electron-builder --win portable nsis"
+  },
+  "build": {
+    "appId": "com.qazlp66.kaltsit-companion",
+    "productName": "Kaltsit Companion",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "scripts/**/*",
+      "models/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "scripts/**/*",
+      "models/**/*"
+    ],
+    "extraResources": [
+      { "from": "scripts/active_window.py", "to": "scripts/active_window.py" }
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        "portable",
+        "nsis"
+      ]
+    },
+    "portable": {
+      "artifactName": "Kaltsit-Companion-${version}-${arch}-Portable.${ext}"
+    },
+    "nsis": {
+      "artifactName": "Kaltsit-Companion-${version}-${arch}-Setup.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1",
+    "pixi-live2d-display": "^0.4.0",
+    "pixi.js": "^6.5.10",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "electron": "^43.2.0",
+    "electron-builder": "^26.15.3"
+  }
+}

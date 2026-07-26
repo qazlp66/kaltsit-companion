@@ -1,0 +1,197 @@
+{
+  "id": "swimsuit-v2",
+  "source": "D:/ai/kaltsit-companion/assets/live2d/variants/05-swimsuit.png",
+  "width": 336,
+  "height": 1025,
+  "reference": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/00_REFERENCE.png",
+  "layers": [
+    {
+      "name": "Hair_Back_L",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/01_Hair_Back_L.png",
+      "pixels": 8503
+    },
+    {
+      "name": "Hair_Back_R",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/02_Hair_Back_R.png",
+      "pixels": 8470
+    },
+    {
+      "name": "Torso_Skin_Base_Painted",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/03_Torso_Skin_Base_Painted.png",
+      "pixels": 35993
+    },
+    {
+      "name": "Neck_Base_Painted",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/04_Neck_Base_Painted.png",
+      "pixels": 2132
+    },
+    {
+      "name": "Arm_L_Upper",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/05_Arm_L_Upper.png",
+      "pixels": 6972
+    },
+    {
+      "name": "Arm_L_Lower",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/06_Arm_L_Lower.png",
+      "pixels": 5627
+    },
+    {
+      "name": "Hand_L",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/07_Hand_L.png",
+      "pixels": 2638
+    },
+    {
+      "name": "Arm_R_Upper",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/08_Arm_R_Upper.png",
+      "pixels": 6428
+    },
+    {
+      "name": "Arm_R_Lower",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/09_Arm_R_Lower.png",
+      "pixels": 6148
+    },
+    {
+      "name": "Hand_R",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/10_Hand_R.png",
+      "pixels": 2736
+    },
+    {
+      "name": "Leg_L_Thigh",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/11_Leg_L_Thigh.png",
+      "pixels": 18818
+    },
+    {
+      "name": "Leg_L_Calf",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/12_Leg_L_Calf.png",
+      "pixels": 11756
+    },
+    {
+      "name": "Leg_R_Thigh",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/13_Leg_R_Thigh.png",
+      "pixels": 13834
+    },
+    {
+      "name": "Leg_R_Calf",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/14_Leg_R_Calf.png",
+      "pixels": 12015
+    },
+    {
+      "name": "Face_Base_Painted",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/15_Face_Base_Painted.png",
+      "pixels": 9824
+    },
+    {
+      "name": "Ear_L",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/16_Ear_L.png",
+      "pixels": 2219
+    },
+    {
+      "name": "Ear_R",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/17_Ear_R.png",
+      "pixels": 1913
+    },
+    {
+      "name": "Shoe_L",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/18_Shoe_L.png",
+      "pixels": 4636
+    },
+    {
+      "name": "Shoe_R",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/19_Shoe_R.png",
+      "pixels": 4524
+    },
+    {
+      "name": "Swimsuit_Top",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/20_Swimsuit_Top.png",
+      "pixels": 5145
+    },
+    {
+      "name": "Swimsuit_Bottom",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/21_Swimsuit_Bottom.png",
+      "pixels": 4936
+    },
+    {
+      "name": "Pouch_L",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/22_Pouch_L.png",
+      "pixels": 1313
+    },
+    {
+      "name": "ThighStrap_R",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/23_ThighStrap_R.png",
+      "pixels": 3204
+    },
+    {
+      "name": "EyeWhite_L_Painted",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/24_EyeWhite_L_Painted.png",
+      "pixels": 872
+    },
+    {
+      "name": "Iris_L",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/25_Iris_L.png",
+      "pixels": 33
+    },
+    {
+      "name": "EyeHighlight_L",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/26_EyeHighlight_L.png",
+      "pixels": 70
+    },
+    {
+      "name": "Lash_L",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/27_Lash_L.png",
+      "pixels": 61
+    },
+    {
+      "name": "Brow_L",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/28_Brow_L.png",
+      "pixels": 1
+    },
+    {
+      "name": "EyeWhite_R_Painted",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/29_EyeWhite_R_Painted.png",
+      "pixels": 872
+    },
+    {
+      "name": "Iris_R",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/30_Iris_R.png",
+      "pixels": 25
+    },
+    {
+      "name": "EyeHighlight_R",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/31_EyeHighlight_R.png",
+      "pixels": 91
+    },
+    {
+      "name": "Lash_R",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/32_Lash_R.png",
+      "pixels": 73
+    },
+    {
+      "name": "Brow_R",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/33_Brow_R.png",
+      "pixels": 5
+    },
+    {
+      "name": "Mouth",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/34_Mouth.png",
+      "pixels": 343
+    },
+    {
+      "name": "Hair_Side_L",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/35_Hair_Side_L.png",
+      "pixels": 4315
+    },
+    {
+      "name": "Hair_Side_R",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/36_Hair_Side_R.png",
+      "pixels": 4080
+    },
+    {
+      "name": "Hair_Front",
+      "file": "D:/ai/kaltsit-companion/assets/live2d/psd-work/swimsuit-v2/37_Hair_Front.png",
+      "pixels": 12291
+    }
+  ],
+  "hiddenAreasPainted": true,
+  "jointOverlapPixels": 5,
+  "status": "sam-assisted-live2d-cut-v2"
+}

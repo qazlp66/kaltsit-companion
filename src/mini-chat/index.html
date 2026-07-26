@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' file: data:; connect-src 'self' file:">
+  <title>凯尔希速聊</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="orb-mode">
+  <div id="orb-shell" aria-label="速聊悬浮球">
+    <button id="mini-orb" type="button" aria-label="展开速聊" title="点击展开，按住拖动">
+      <img src="./quick-chat-orb.webp" alt="凯尔希速聊">
+    </button>
+    <span class="orb-online" aria-hidden="true"></span>
+  </div>
+
+  <main id="mini-shell" class="mini-shell" aria-label="凯尔希毛玻璃速聊条">
+    <button id="mini-drag" class="drag-handle" type="button" aria-label="拖动速聊条" title="按住拖动">
+      <svg viewBox="0 0 18 28" aria-hidden="true">
+        <circle cx="6" cy="6" r="1.5"/><circle cx="12" cy="6" r="1.5"/>
+        <circle cx="6" cy="14" r="1.5"/><circle cx="12" cy="14" r="1.5"/>
+        <circle cx="6" cy="22" r="1.5"/><circle cx="12" cy="22" r="1.5"/>
+      </svg>
+    </button>
+
+    <button id="strip-avatar" class="strip-avatar" type="button" aria-label="收起速聊" title="点击收起速聊">
+      <img src="./quick-chat-orb.webp" alt="收起速聊">
+      <span aria-hidden="true"></span>
+    </button>
+
+    <section class="strip-center">
+      <div class="strip-meta">
+        <strong>凯尔希</strong>
+        <span id="mini-status">速聊已连接</span>
+        <button id="mini-mode" class="mode-button" type="button" data-mode="task" aria-label="切换任务或RP模式">任务</button>
+        <button id="mini-full" type="button" title="打开完整对话">完整对话</button>
+        <button id="mini-transfer" type="button" title="将当前输入转入 Agent 工作台">转入工作台</button>
+      </div>
+      <div id="mini-messages" aria-live="polite">
+        <article class="message assistant">博士，直接说。我在听。</article>
+      </div>
+      <form id="mini-composer">
+        <textarea id="mini-input" rows="1" maxlength="8000" placeholder="输入消息，Enter 发送" aria-label="速聊消息"></textarea>
+      </form>
+    </section>
+
+    <button id="mini-send" type="submit" form="mini-composer" aria-label="发送消息" title="发送">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 16-8-5 16-3-6-8-2Z"/><path d="m12 14 8-10"/></svg>
+    </button>
+
+    <div class="strip-actions">
+      <button id="mini-collapse" type="button" aria-label="收回悬浮球" title="收回悬浮球">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg>
+      </button>
+      <button id="mini-close" type="button" aria-label="隐藏速聊" title="隐藏速聊">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>
+      </button>
+    </div>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

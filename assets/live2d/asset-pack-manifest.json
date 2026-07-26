@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "characterId": "kaltsit-maid-cat-v1",
+  "status": "pre-rig-production-pack",
+  "files": [
+    {
+      "file": "expressions/01-happy.png",
+      "role": "expression-panel-reference",
+      "width": 418,
+      "height": 418,
+      "mode": "RGB",
+      "sha256": "48def14f83c630fd014d7477284e7fa248583a4eaf773e2401343654a3f6cd5e"
+    },
+    {
+      "file": "expressions/02-angry.png",
+      "role": "expression-panel-reference",
+      "width": 418,
+      "height": 418,
+      "mode": "RGB",
+      "sha256": "ecf31b61dfb47529ef2f0730a74b06e696a29b8068fe9cb771f5bde01783fef5"
+    },
+    {
+      "file": "expressions/03-shy.png",
+      "role": "expression-panel-reference",
+      "width": 418,
+      "height": 418,
+      "mode": "RGB",
+      "sha256": "d9c544d6ea08f0cb7bfa1c0733c0790a98f2dc26b9611b6ea17aa07e1ac7950a"
+    },
+    {
+      "file": "expressions/04-aggrieved.png",
+      "role": "expression-panel-reference",
+      "width": 418,
+      "height": 418,
+      "mode": "RGB",
+      "sha256": "3190bcbe29d3fbf76668919d31cf852b6dd3b11f16d6646676ea26a52507ad90"
+    },
+    {
+      "file": "expressions/05-surprised.png",
+      "role": "expression-panel-reference",
+      "width": 418,
+      "height": 418,
+      "mode": "RGB",
+      "sha256": "48bbbdbc6cf932d6ce1047a4d61b499a666d20fd495969d3f63d55a55736bada"
+    },
+    {
+      "file": "expressions/06-shadow.png",
+      "role": "expression-panel-reference",
+      "width": 418,
+      "height": 418,
+      "mode": "RGB",
+      "sha256": "9b3ef7b23325ada586756c884155a8f26a82cd1b0699cf2869ea44bff4ff107c"
+    },
+    {
+      "file": "expressions/07-heart-eyes.png",
+      "role": "expression-panel-reference",
+      "width": 418,
+      "height": 418,
+      "mode": "RGB",
+      "sha256": "5144e69a801f8e2e38e384d5b4b16f287be6ee3c7cbbe0d92637365d08660264"
+    },
+    {
+      "file": "expressions/08-closed-eye-smile.png",
+      "role": "expression-panel-reference",
+      "width": 418,
+      "height": 418,
+      "mode": "RGB",
+      "sha256": "615cce592c4f186c0d2d8f789fbaff92905eeb8645eef50c53eba0818909e79c"
+    },
+    {
+      "file": "expressions/09-special-mode.png",
+      "role": "expression-panel-reference",
+      "width": 418,
+      "height": 418,
+      "mode": "RGB",
+      "sha256": "53f32bbc56f44ca4d58b19dec79073571c857d8615181ae54e53cf7fe3f7e532"
+    },
+    {
+      "file": "expressions/expression-sheet-v1.png",
+      "role": "nine-expression-reference-sheet",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "sha256": "ae3285c6c9d89c09b315142fb83a9b3132de62a14d19bfccd7b97fe4f61c7b25"
+    },
+    {
+      "file": "source/character-turnaround-reference.png",
+      "role": "user-approved-design-reference",
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGB",
+      "sha256": "5d63a0bcff1a70efbe158cd44d4f03655f2ccdb78dcd46c369f30475a8545e4c"
+    },
+    {
+      "file": "source/front-master-v1-2x.png",
+      "role": "two-times-working-canvas",
+      "width": 1728,
+      "height": 3642,
+      "mode": "RGBA",
+      "sha256": "4018c1b1b962c3b8226228f573bf98c1aa3978b2652cbd32b7b42a7184332e5f"
+    },
+    {
+      "file": "source/front-master-v1-alpha-preview.jpg",
+      "role": "alpha-edge-review",
+      "width": 864,
+      "height": 1821,
+      "mode": "RGB",
+      "sha256": "54c5a9558b59a1a41c2885f1e550755497335608b898aa1087ab23663aeafd11"
+    },
+    {
+      "file": "source/front-master-v1-transparent.png",
+      "role": "transparent-separation-draft",
+      "width": 864,
+      "height": 1821,
+      "mode": "RGBA",
+      "sha256": "8292e39250ec10447067ed0e742b028743e9af48e206755a9c5d7b5a8a50a25c"
+    },
+    {
+      "file": "source/front-master-v1.png",
+      "role": "front-view-separation-draft",
+      "width": 864,
+      "height": 1821,
+      "mode": "RGB",
+      "sha256": "e5b85d437506e3d1e52a71f2ab60f8b969f5bc517de8eee21833f017817a6ac7"
+    },
+    {
+      "file": "variants/01-default-maid.png",
+      "role": "variant-panel-reference",
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "sha256": "62aa7667ac3bb103722e8263ef4e64f206e8c8ab7c1c5a9237e8cf33ea5567a2"
+    },
+    {
+      "file": "variants/02-medical-work.png",
+      "role": "variant-panel-reference",
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "sha256": "aade98f94ad3be21471e568db9a23fca2d45943ee736bbce789fb72b56d16306"
+    },
+    {
+      "file": "variants/03-combat-command.png",
+      "role": "variant-panel-reference",
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "sha256": "65de5a0c2abedcb590df398e87dac7d09dbfa6566175420d8df12378c54d8057"
+    },
+    {
+      "file": "variants/04-relaxed-home.png",
+      "role": "variant-panel-reference",
+      "width": 627,
+      "height": 627,
+      "mode": "RGB",
+      "sha256": "b7b6e7dbfd009dd0c9b5987629cd3b834bc23a6dc103c79ebd8110830ba84a34"
+    },
+    {
+      "file": "variants/05-swimsuit-turnaround.png",
+      "role": "approved-swimsuit-three-view-turnaround",
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGB",
+      "sha256": "f188c4b27d59d7e398d0bb537aea016784ab2cc86ead4ab0df6165e8b7b8e6ca"
+    },
+    {
+      "file": "variants/05-swimsuit.png",
+      "role": "approved-swimsuit-front-rgba-reference",
+      "width": 336,
+      "height": 1025,
+      "mode": "RGBA",
+      "sha256": "9131e693c26545e455a8ff6ec528629ac53042fa0ee234013f3c0f9072f16fb8"
+    },
+    {
+      "file": "variants/06-cheongsam-turnaround.png",
+      "role": "approved-cheongsam-three-view-turnaround",
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGB",
+      "sha256": "e0edef81e974a45d9ae5bf131685507ee2e4d18e6c07a55c6b05a1c6a73bd352"
+    },
+    {
+      "file": "variants/06-cheongsam.png",
+      "role": "approved-cheongsam-front-rgba-reference",
+      "width": 280,
+      "height": 1063,
+      "mode": "RGBA",
+      "sha256": "901e90e67bc47a6ec1b14f43cdcbcf1b3d0f53a3a7469a74aa6a2c8fdb4d6546"
+    },
+    {
+      "file": "variants/costume-prop-sheet-v1.png",
+      "role": "costume-and-prop-reference-sheet",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "sha256": "264e04c21d814fb53a5f5edf4734d796df7dc796bf1ddc7228767c941c50c079"
+    }
+  ],
+  "specifications": [
+    "spec/layer-manifest.json",
+    "spec/parameter-map.json",
+    "spec/state-mapping.json",
+    "spec/expression-map.json",
+    "spec/variant-map.json"
+  ],
+  "nextRequiredArtifact": "layered PSD with hidden areas painted",
+  "notYetAvailable": [
+    ".psd",
+    ".cmo3",
+    ".moc3",
+    ".model3.json",
+    ".physics3.json",
+    ".motion3.json"
+  ]
+}

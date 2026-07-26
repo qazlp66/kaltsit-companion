@@ -1,0 +1,10 @@
+{
+  "name": "kaltsit-companion-bridge",
+  "label": "Kaltsit Companion Bridge",
+  "description": "Read-only local bridge descriptor endpoint for the standalone Kaltsit companion",
+  "icon": "Plug",
+  "version": "0.1.0",
+  "slots": [],
+  "entry": "dist/index.js",
+  "api": "plugin_api.py"
+}

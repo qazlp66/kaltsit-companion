@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "characterId": "kaltsit-maid-cat-v1",
+  "applicationActions": {
+    "idle": {
+      "motionGroups": [
+        "Idle"
+      ],
+      "expression": "neutral"
+    },
+    "touch": {
+      "motionGroups": [
+        "TapBody",
+        "Touch"
+      ],
+      "expression": "soft"
+    },
+    "feed": {
+      "motionGroups": [
+        "Feed",
+        "TapBody"
+      ],
+      "expression": "pleased"
+    },
+    "heart": {
+      "motionGroups": [
+        "Heart",
+        "Touch"
+      ],
+      "expression": "happy"
+    },
+    "paw": {
+      "motionGroups": [
+        "FlickHead",
+        "Touch"
+      ],
+      "expression": "surprised"
+    },
+    "wave": {
+      "motionGroups": [
+        "Wave",
+        "FlickHead"
+      ],
+      "expression": "happy"
+    },
+    "work": {
+      "motionGroups": [
+        "Work",
+        "Idle"
+      ],
+      "expression": "focused"
+    },
+    "stern": {
+      "motionGroups": [
+        "Stern",
+        "FlickHead"
+      ],
+      "expression": "stern"
+    },
+    "cuddle": {
+      "motionGroups": [
+        "Cuddle",
+        "Touch"
+      ],
+      "expression": "soft"
+    },
+    "drink": {
+      "motionGroups": [
+        "Feed",
+        "Idle"
+      ],
+      "expression": "pleased"
+    }
+  },
+  "hermesEvents": {
+    "hermes.connected": {
+      "action": "wave",
+      "accentGlow": 0.65,
+      "earPose": "alert"
+    },
+    "tool.started": {
+      "action": "work",
+      "accentGlow": 1,
+      "earPose": "focused"
+    },
+    "response.completed": {
+      "action": "wave",
+      "accentGlow": 0.75,
+      "earPose": "relaxed"
+    },
+    "response.error": {
+      "action": "stern",
+      "accentGlow": 0.2,
+      "earPose": "back"
+    },
+    "hermes.disconnected": {
+      "action": "cuddle",
+      "accentGlow": 0.05,
+      "earPose": "down"
+    }
+  },
+  "requiredExpressions": [
+    "neutral",
+    "happy",
+    "angry",
+    "shy",
+    "aggrieved",
+    "surprised",
+    "shadow",
+    "heart-eyes",
+    "closed-eye-smile",
+    "special-mode"
+  ],
+  "fallback": {
+    "motionGroup": "Idle",
+    "expression": "neutral"
+  },
+  "expressionAliases": {
+    "soft": "shy",
+    "pleased": "closed-eye-smile",
+    "focused": "special-mode",
+    "stern": "angry"
+  },
+  "variantActions": {
+    "work": "medical-work",
+    "stern": "combat-command",
+    "drink": "relaxed-home"
+  },
+  "manualVariants": {
+    "swimsuit": "swimsuit",
+    "cheongsam": "cheongsam-evening"
+  }
+}
