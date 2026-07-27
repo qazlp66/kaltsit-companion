@@ -22,6 +22,8 @@ export function defaultCompanionCoreState() {
     life: { activity: 'reading', energy: 75, updatedAt: null, roomLocation: null, activityPose: null, ambientState: null },
     proactive: { lastProactiveAt: 0, promptDay: '', dailyCount: 0, activityHours: Array(24).fill(0), recent: [] },
     migration: { completedAt: null, sourceBackups: [] },
+    milestones: { unlocked: [], recent: [], updatedAt: null },
+    extensions: { touchCounts: {}, randomEvents: [], dreams: [], jealousy: null, idleBehavior: null },
     events: []
   }
 }
@@ -45,6 +47,8 @@ function normalizeState(input = {}, maxEvents = 200) {
     life: { ...base.life, ...(input.life && typeof input.life === 'object' ? input.life : {}) },
     proactive: { ...base.proactive, ...(input.proactive && typeof input.proactive === 'object' ? input.proactive : {}), activityHours },
     migration: { ...base.migration, ...(input.migration && typeof input.migration === 'object' ? input.migration : {}) },
+    milestones: { ...base.milestones, ...(input.milestones && typeof input.milestones === 'object' ? input.milestones : {}), unlocked: [...new Set(input.milestones?.unlocked || [])].slice(-500), recent: Array.isArray(input.milestones?.recent) ? input.milestones.recent.slice(-20) : [] },
+    extensions: { ...base.extensions, ...(input.extensions && typeof input.extensions === 'object' ? input.extensions : {}) },
     events
   }
 }

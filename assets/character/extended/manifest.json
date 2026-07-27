@@ -1,0 +1,382 @@
+{
+  "schemaVersion": 1,
+  "identityAuthority": "D:/图集1/image.png",
+  "sheets": [
+    {
+      "file": "01-default-expressions.png",
+      "grid": [
+        4,
+        3
+      ],
+      "width": 1536,
+      "height": 1024,
+      "sha256": "29cd0ae94e254db18bdeb1bd82578a625dd19103d5d1c08ecb7eb24098431136"
+    },
+    {
+      "file": "02-default-actions.png",
+      "grid": [
+        4,
+        2
+      ],
+      "width": 1536,
+      "height": 1024,
+      "sha256": "ceeafa2398e4179a5115a25f89a623a6d7d844e7b3e3fafbc101b3367490a653"
+    },
+    {
+      "file": "03-memory-mode-actions.png",
+      "grid": [
+        4,
+        1
+      ],
+      "width": 1536,
+      "height": 1024,
+      "sha256": "1ae275a5382af89502975bcf38d8f949f09bbe0f6cd38dd5b390580f60e595dc"
+    },
+    {
+      "file": "04-config-profile-actions.png",
+      "grid": [
+        4,
+        1
+      ],
+      "width": 1536,
+      "height": 1024,
+      "sha256": "25ee4a55dd12219949b722ac0de6aa03eb26ce7d0bcda828a352ebc8b10e57e6"
+    },
+    {
+      "file": "05-outfit-variant-actions.png",
+      "grid": [
+        4,
+        2
+      ],
+      "width": 1536,
+      "height": 1024,
+      "sha256": "6f257a19b5abaf518ab7debf83974912283c4a7cefd867aa78c82591fb69132d"
+    }
+  ],
+  "assets": [
+    {
+      "id": "neutral",
+      "group": "expressions",
+      "file": "individual/expressions/01-neutral.png",
+      "width": 374,
+      "height": 332,
+      "mode": "RGBA",
+      "sha256": "1f59d5638fda631e93b10d3c7679b0258fec2c07ad395e6d354a4f613171a6c3"
+    },
+    {
+      "id": "smile",
+      "group": "expressions",
+      "file": "individual/expressions/02-smile.png",
+      "width": 377,
+      "height": 332,
+      "mode": "RGBA",
+      "sha256": "90f58c805f1f2e0999011b35998d8ed0652eabe2873477bd6c2f235c0674162a"
+    },
+    {
+      "id": "closed-eye-laugh",
+      "group": "expressions",
+      "file": "individual/expressions/03-closed-eye-laugh.png",
+      "width": 384,
+      "height": 332,
+      "mode": "RGBA",
+      "sha256": "2f0fbf5d4416fdbbf7f9793a06e3b318e1930c16fc2a0e7812fb4ba629acb1f4"
+    },
+    {
+      "id": "angry",
+      "group": "expressions",
+      "file": "individual/expressions/04-angry.png",
+      "width": 356,
+      "height": 332,
+      "mode": "RGBA",
+      "sha256": "38a5604093c27e81782a388a2b4280f7f26dbc060310065c0668d30133121c86"
+    },
+    {
+      "id": "shy",
+      "group": "expressions",
+      "file": "individual/expressions/05-shy.png",
+      "width": 373,
+      "height": 341,
+      "mode": "RGBA",
+      "sha256": "683cad708e82828d2f714af590e37d1c650318fc25b840bad1347a78c5de263f"
+    },
+    {
+      "id": "hurt-tears",
+      "group": "expressions",
+      "file": "individual/expressions/06-hurt-tears.png",
+      "width": 377,
+      "height": 341,
+      "mode": "RGBA",
+      "sha256": "676af6abb748235777f89feb0bfef385093a7a51c2525e59238870b2a2ebdc4c"
+    },
+    {
+      "id": "surprised",
+      "group": "expressions",
+      "file": "individual/expressions/07-surprised.png",
+      "width": 384,
+      "height": 341,
+      "mode": "RGBA",
+      "sha256": "2332f6b729ef4fb0f64a940a6f9e999918c940269861c897b66a77b5d630c2a9"
+    },
+    {
+      "id": "worried",
+      "group": "expressions",
+      "file": "individual/expressions/08-worried.png",
+      "width": 355,
+      "height": 341,
+      "mode": "RGBA",
+      "sha256": "a69473fe10b287a60661b4b2b0993aa795e4f712a81e2187283fd046efd5854d"
+    },
+    {
+      "id": "shadowed",
+      "group": "expressions",
+      "file": "individual/expressions/09-shadowed.png",
+      "width": 373,
+      "height": 342,
+      "mode": "RGBA",
+      "sha256": "bbe8485966e3b73f603b33f9c3d7299e8fe5a1ac5cfb29dcd2a3bad80ca34d34"
+    },
+    {
+      "id": "heart-eyes",
+      "group": "expressions",
+      "file": "individual/expressions/10-heart-eyes.png",
+      "width": 377,
+      "height": 342,
+      "mode": "RGBA",
+      "sha256": "a862cba5d0fcec8b6dd84a7428f9317504ebe3b142ebfffbe2b8a642b7dc15e0"
+    },
+    {
+      "id": "sleepy",
+      "group": "expressions",
+      "file": "individual/expressions/11-sleepy.png",
+      "width": 384,
+      "height": 342,
+      "mode": "RGBA",
+      "sha256": "26e7be0d2e91b13d1f7550d8843aa802bfd6fed5ba3602fc8249e9aa4c0f483f"
+    },
+    {
+      "id": "thinking",
+      "group": "expressions",
+      "file": "individual/expressions/12-thinking.png",
+      "width": 356,
+      "height": 342,
+      "mode": "RGBA",
+      "sha256": "a1c0bf8b35a3feeef6353822b174306f7fa9b965b8243c3b9292ef1d0ec6c085"
+    },
+    {
+      "id": "idle",
+      "group": "default-actions",
+      "file": "individual/default-actions/01-idle.png",
+      "width": 304,
+      "height": 490,
+      "mode": "RGBA",
+      "sha256": "411dd161858837a11c95867611fba5ad3e57befaa20c7e40b2d85e6425b94c20"
+    },
+    {
+      "id": "wave",
+      "group": "default-actions",
+      "file": "individual/default-actions/02-wave.png",
+      "width": 315,
+      "height": 479,
+      "mode": "RGBA",
+      "sha256": "4642bb0fb88dd1d02ba85585b61223b2c99bc98ee72e9c5f48e2bca2c452bb5a"
+    },
+    {
+      "id": "tablet-analyze",
+      "group": "default-actions",
+      "file": "individual/default-actions/03-tablet-analyze.png",
+      "width": 298,
+      "height": 485,
+      "mode": "RGBA",
+      "sha256": "82f2c61afe2d9b7d814f2eb43b819d0e4250f99809f782e6a7c59a06d790646f"
+    },
+    {
+      "id": "listen",
+      "group": "default-actions",
+      "file": "individual/default-actions/04-listen.png",
+      "width": 317,
+      "height": 483,
+      "mode": "RGBA",
+      "sha256": "4582e9eedd45a37b24471dfffebb85145d8e8a9dbaf86cc787a8b944054096d5"
+    },
+    {
+      "id": "explain",
+      "group": "default-actions",
+      "file": "individual/default-actions/05-explain.png",
+      "width": 283,
+      "height": 507,
+      "mode": "RGBA",
+      "sha256": "70b5653c7c54358af2315358f445435e9bc27363c6dbd72840e1bc3a01c9e278"
+    },
+    {
+      "id": "screen-inspect",
+      "group": "default-actions",
+      "file": "individual/default-actions/06-screen-inspect.png",
+      "width": 358,
+      "height": 507,
+      "mode": "RGBA",
+      "sha256": "d696cf9932473fe9af91b06971a42aaf74db66270e21ed4c83cd2372ebecd511"
+    },
+    {
+      "id": "memory-crystal",
+      "group": "default-actions",
+      "file": "individual/default-actions/07-memory-crystal.png",
+      "width": 348,
+      "height": 507,
+      "mode": "RGBA",
+      "sha256": "d70b1944186d7ef87be307210b135773d7fc74e03f512e7eb13f6c53203208fa"
+    },
+    {
+      "id": "sleep",
+      "group": "default-actions",
+      "file": "individual/default-actions/08-sleep.png",
+      "width": 364,
+      "height": 488,
+      "mode": "RGBA",
+      "sha256": "e132845ebc62fc0e96e9ce6fc8235e8d226df94c1c87d8a8d1f4936309a7b8b4"
+    },
+    {
+      "id": "task-private",
+      "group": "memory-modes",
+      "file": "individual/memory-modes/01-task-private.png",
+      "width": 371,
+      "height": 767,
+      "mode": "RGBA",
+      "sha256": "6c4a064880d7a5fff6849357b86e97f0b6037c5f05550c62791b49c9573ea957"
+    },
+    {
+      "id": "daily-shared",
+      "group": "memory-modes",
+      "file": "individual/memory-modes/02-daily-shared.png",
+      "width": 384,
+      "height": 770,
+      "mode": "RGBA",
+      "sha256": "95a25137040c458fe30767fbba78df1a3b8db459ee907437d6cc6a49b862ac92"
+    },
+    {
+      "id": "rp-private",
+      "group": "memory-modes",
+      "file": "individual/memory-modes/03-rp-private.png",
+      "width": 380,
+      "height": 767,
+      "mode": "RGBA",
+      "sha256": "2051002f49f031c4c31cd55d97244084b837aa78844c89be26ccbe9ae9f184e7"
+    },
+    {
+      "id": "memory-sync",
+      "group": "memory-modes",
+      "file": "individual/memory-modes/04-memory-sync.png",
+      "width": 376,
+      "height": 766,
+      "mode": "RGBA",
+      "sha256": "a15c3c096a70d1eeb92365d0984c55fa7f373c31fcb3f21cc63a55f5f1c22f1a"
+    },
+    {
+      "id": "multi-worldbook",
+      "group": "config-profiles",
+      "file": "individual/config-profiles/01-multi-worldbook.png",
+      "width": 384,
+      "height": 659,
+      "mode": "RGBA",
+      "sha256": "8a5bfbb7c9559cfd90f3c993b845ec009cfd8e335ff7774de5ba968f51e38446"
+    },
+    {
+      "id": "creative",
+      "group": "config-profiles",
+      "file": "individual/config-profiles/02-creative.png",
+      "width": 384,
+      "height": 657,
+      "mode": "RGBA",
+      "sha256": "a0df7204a6d92d0f0f66168d3e8051ddeb1067308c1837f3ce221c7e46d8a37c"
+    },
+    {
+      "id": "balanced",
+      "group": "config-profiles",
+      "file": "individual/config-profiles/03-balanced.png",
+      "width": 373,
+      "height": 655,
+      "mode": "RGBA",
+      "sha256": "8f99335e2a1aa4d8bdb77b76d2417fb1d2467dee0a6b19b5d6fc8efe10159eb6"
+    },
+    {
+      "id": "precise",
+      "group": "config-profiles",
+      "file": "individual/config-profiles/04-precise.png",
+      "width": 384,
+      "height": 657,
+      "mode": "RGBA",
+      "sha256": "ca69b6da94fffcf545e02b55ad02b6cc9a20b2f69cad75deaf7587434b21b666"
+    },
+    {
+      "id": "qipao-welcome",
+      "group": "outfit-actions",
+      "file": "individual/outfit-actions/01-qipao-welcome.png",
+      "width": 258,
+      "height": 495,
+      "mode": "RGBA",
+      "sha256": "02b8a3281b6b04720eda0ea9cadd2ab0d80c5b0adee88cef1bba3752dbd83ce6"
+    },
+    {
+      "id": "qipao-fan",
+      "group": "outfit-actions",
+      "file": "individual/outfit-actions/02-qipao-fan.png",
+      "width": 322,
+      "height": 492,
+      "mode": "RGBA",
+      "sha256": "d3f799c0665feed2f728340b11a20df13d6b8f61aca6f26d31a070fc7c56ffc2"
+    },
+    {
+      "id": "qipao-turn",
+      "group": "outfit-actions",
+      "file": "individual/outfit-actions/03-qipao-turn.png",
+      "width": 251,
+      "height": 486,
+      "mode": "RGBA",
+      "sha256": "fe24cfb550922ccbcaff9bd3c5f0b05abdfa14fef08249a6a532e79dc02d02e6"
+    },
+    {
+      "id": "qipao-tea",
+      "group": "outfit-actions",
+      "file": "individual/outfit-actions/04-qipao-tea.png",
+      "width": 256,
+      "height": 470,
+      "mode": "RGBA",
+      "sha256": "6d8f3aea0413be8a20b55aec9df5c045e3134fa672214802dd4099e3e2e7aec6"
+    },
+    {
+      "id": "summer-confident",
+      "group": "outfit-actions",
+      "file": "individual/outfit-actions/05-summer-confident.png",
+      "width": 228,
+      "height": 493,
+      "mode": "RGBA",
+      "sha256": "e1f53e8ce082c8b87566d5bbc8522b0bcfd9663ae3b680644e9e7a449e99f664"
+    },
+    {
+      "id": "summer-pouch",
+      "group": "outfit-actions",
+      "file": "individual/outfit-actions/06-summer-pouch.png",
+      "width": 258,
+      "height": 494,
+      "mode": "RGBA",
+      "sha256": "1b0ae4ca58ca798149be9ffe946dab1a95b27a183141f3944dcfaa07e54829ba"
+    },
+    {
+      "id": "summer-garter",
+      "group": "outfit-actions",
+      "file": "individual/outfit-actions/07-summer-garter.png",
+      "width": 368,
+      "height": 438,
+      "mode": "RGBA",
+      "sha256": "672533ef36b146213ddba44612153348ddeb2d6d2d52d91fac05ef4ec1784c6f"
+    },
+    {
+      "id": "summer-parasol",
+      "group": "outfit-actions",
+      "file": "individual/outfit-actions/08-summer-parasol.png",
+      "width": 288,
+      "height": 494,
+      "mode": "RGBA",
+      "sha256": "bc539299b4eefb305dfd0f37e47f46acb474c46b1e6457dc893013b03ec27a1f"
+    }
+  ]
+}

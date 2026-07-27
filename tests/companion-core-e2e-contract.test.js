@@ -21,3 +21,9 @@ test('shared space smoke launches real Electron views and writes artifact screen
   assert.match(source, /artifacts/)
   assert.doesNotMatch(source, /dist/)
 })
+
+test('workspace screenshot smoke exits before creating the mini chat window', async () => {
+  const source = await readFile(new URL('../src/main/index.js', import.meta.url), 'utf8')
+  assert.match(source, /const workspaceSmoke = Boolean\(process\.env\.COMPANION_SMOKE_WORKSPACE_SCREENSHOT\)/)
+  assert.match(source, /if \(!workspaceSmoke && !process\.env\.COMPANION_SMOKE_SCREENSHOT && !process\.env\.COMPANION_SMOKE_CHAT_SCREENSHOT\)/)
+})

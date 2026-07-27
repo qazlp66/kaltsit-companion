@@ -26,6 +26,11 @@ function validIso(value) {
   return Number.isFinite(date.getTime()) ? date.toISOString() : null
 }
 
+function expiryForImportance(importance, now) {
+  const days = importance >= 80 ? 3650 : importance >= 60 ? 365 : importance >= 40 ? 90 : importance >= 20 ? 30 : 7
+  return new Date(new Date(now).getTime() + days * 86_400_000).toISOString()
+}
+
 function normalizeRecord(input = {}, now = new Date().toISOString()) {
   const content = cleanText(input.content)
   if (!content) return null
@@ -39,7 +44,8 @@ function normalizeRecord(input = {}, now = new Date().toISOString()) {
     updatedAt: validIso(input.updatedAt) || now,
     lastUsedAt: validIso(input.lastUsedAt),
     useCount: Math.max(0, Math.floor(Number(input.useCount) || 0)),
-    expiresAt: validIso(input.expiresAt)
+    importance: Math.max(0, Math.min(100, Number(input.importance ?? 50))),
+    expiresAt: validIso(input.expiresAt) || (Object.hasOwn(input, 'importance') ? expiryForImportance(Number(input.importance ?? 50), now) : null)
   }
 }
 
@@ -110,11 +116,27 @@ export class MemoryStore {
         existing.updatedAt = now
         existing.expiresAt = incoming.expiresAt || existing.expiresAt
         existing.source = incoming.source || existing.source
+        existing.importance = Math.max(existing.importance, incoming.importance)
       } else {
         snapshot.records.push(incoming)
       }
       const saved = await this.save(snapshot)
       return saved.records.find(record => record.id === (existing?.id || incoming.id))
+    }
+    this.queue = this.queue.then(task, task)
+    return this.queue
+  }
+
+  reinforce(id, amount = 5) {
+    const task = async () => {
+      const snapshot = await this.load()
+      const record = snapshot.records.find(item => item.id === String(id || ''))
+      if (!record) return null
+      record.importance = Math.max(0, Math.min(100, record.importance + Number(amount || 0)))
+      record.updatedAt = new Date().toISOString()
+      record.expiresAt = expiryForImportance(record.importance, record.updatedAt)
+      const saved = await this.save(snapshot)
+      return saved.records.find(item => item.id === record.id) || null
     }
     this.queue = this.queue.then(task, task)
     return this.queue
@@ -133,6 +155,7 @@ export class MemoryStore {
           + (content.includes(term) ? 3 : 0)
           + (tags.includes(term) ? 2 : 0), 0)
           + record.confidence
+          + record.importance / 100
           + Math.min(record.useCount, 10) * 0.05
         return { record, score }
       })

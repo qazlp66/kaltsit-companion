@@ -51,6 +51,18 @@ import { resolveDateRealityPermission } from '../core/date-reality-permission.js
 import { chooseReturnGift } from '../core/gift-policy.js'
 import { deletionReferences } from '../core/deletion-references.js'
 import { completionCompanionEvent } from '../core/interaction-completion.js'
+import { WorldbookStore } from './worldbook-store.js'
+import { ConfigPresetStore } from './config-preset-store.js'
+import { matchCompanionWorldbooks } from '../core/companion-worldbook.js'
+import { applyJournalFeedback, chooseJournalTrigger } from '../core/journal-engine.js'
+import { getTimeContext } from '../core/time-context.js'
+import { getSeasonalContext } from '../core/seasonal-context.js'
+import { chooseIdleBehavior } from '../core/idle-behavior.js'
+import { resolveTouchFeedback } from '../core/touch-feedback.js'
+import { chooseRandomEvent } from '../core/random-events.js'
+import { detectMilestones } from '../core/milestones.js'
+import { createDream } from '../core/dream-engine.js'
+import { decayJealousy, detectJealousy } from '../core/jealousy-detector.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 if (process.env.COMPANION_USER_DATA_PATH) app.setPath('userData', process.env.COMPANION_USER_DATA_PATH)
@@ -93,7 +105,10 @@ let sharedLifeStore = null
 let lifeSimulationStore = null
 let companionJournalStore = null
 let companionJournalService = null
+let worldbookStore = null
+let configPresetStore = null
 let lastLifeTickAt = 0
+let lastExtensionSnapshot = null
 const activeSpeechStreams = new Map()
 const conversationContext = new ConversationContext({ maxTurns: 8, maxMessageChars: 1200 })
 
@@ -120,7 +135,16 @@ async function memoryPrompt(query, mode = 'task') {
   const memoryBase = context ? `${base}\n\n以下记忆已按来源分区；不得把私有分区误称为其他渠道经历：\n${context}` : base
   const coreState = companionCoreStore ? await companionCoreStore.load() : {}
   const sharedLife = sharedLifeStore ? await sharedLifeStore.snapshot() : {}
-  return composeCompanionPrompt({ basePrompt: memoryBase, mode, coreState, sharedLife })
+  const preferences = workspacePreferencesStore ? await workspacePreferencesStore.load() : { rp: { worldbook_presets: [] } }
+  const selected = new Set(preferences.rp.worldbook_presets || [])
+  const worldbooks = worldbookStore ? (await worldbookStore.list()).filter(book => book.type === 'identity' || selected.has(book.id)) : []
+  const matchedWorldbooks = matchCompanionWorldbooks({ text: query, mode, worldbooks, context: { relationshipStage: coreState.relationship?.stage, activity: coreState.life?.activity } })
+  const timeContext = getTimeContext(new Date())
+  const seasonalContext = getSeasonalContext(new Date())
+  const idleBehavior = chooseIdleBehavior({ emotion: coreState.emotion, timeContext, life: coreState.life })
+  const jealousy = typeof query === 'string' ? detectJealousy({ text: query, possessiveness: coreState.expression?.possessivenessExpression, boundary: coreState.relationship?.boundary, now: new Date() }) : null
+  const dream = lastExtensionSnapshot?.dream && (mode === 'rp' || lastExtensionSnapshot.dream.journalScope !== 'rp-private') ? lastExtensionSnapshot.dream : null
+  return composeCompanionPrompt({ basePrompt: memoryBase, mode, coreState, sharedLife, matchedWorldbooks, timeContext, seasonalContext, idleBehavior, dream, jealousy })
 }
 
 function sendHermesEvent(event) {
@@ -338,23 +362,78 @@ async function advanceLifeSimulation({ offline = false } = {}) {
   const core = await companionCoreStore.load()
   const shared = await sharedLifeStore.snapshot()
   const stored = await lifeSimulationStore.load()
+  const offlineHours = offline && stored.updatedAt ? Math.max(0, (now.getTime() - new Date(stored.updatedAt).getTime()) / 3_600_000) : 0
   let fragments = stored.fragments || []
   if (offline && stored.updatedAt) {
     const settled = settleOfflineLife({ from: stored.updatedAt, to: now, dailyLimit: 3, maxDays: 3, energy: core.life.energy })
     fragments = [...fragments, ...settled].slice(-100)
-    for (const fragment of settled.slice(-3)) await companionJournalService.recordLifeFragment(fragment)
+
   }
   const current = chooseLifeActivity({ now, energy: core.life.energy, emotion: core.emotion, independence: core.expression.independence, sharedSchedules: shared.schedules })
   await companionCoreStore.mutate(state => { state.life = { ...state.life, ...current, energy: Math.max(0, 100 - state.emotion.fatigue) } })
   await lifeSimulationStore.save({ ...stored, ...current, energy: Math.max(0, 100 - core.emotion.fatigue), fragments })
+  const extensions = await extensionSnapshot(now, { offlineHours })
+  if (extensions.dream) {
+    await companionCoreStore.mutate(state => { state.extensions.dreams = [...(state.extensions.dreams || []), extensions.dream].slice(-30) })
+    await companionJournalService.triggerJournalWrite({ type: 'dream-journal', promptContext: extensions.dream.text, sourceRefs: extensions.dream.sourceRefs, journalScope: extensions.dream.journalScope }, { companionState: core, now, journalScope: extensions.dream.journalScope, allowGeneration: false })
+  }
   lastLifeTickAt = now.getTime()
   return current
+}
+
+async function maybeWriteJournal(now = new Date()) {
+  const journalState = await companionJournalStore.load()
+  if (!journalState.enabled) return null
+  const [core, life] = await Promise.all([companionCoreStore.load(), lifeSimulationStore.load()])
+  const events = (core.events || []).filter(record => record.event?.scope !== 'rp-private').map(record => ({
+    id: record.event?.id,
+    type: record.event?.type,
+    title: record.event?.metadata?.title || record.event?.metadata?.summary || record.event?.type,
+    summary: record.event?.metadata?.summary,
+    timestamp: record.event?.timestamp || record.appliedAt
+  })).filter(event => event.id && event.type)
+  const today = now.toLocaleDateString('en-CA')
+  const interactionToday = events.some(event => {
+    const date = new Date(event.timestamp)
+    return Number.isFinite(date.getTime()) && date.toLocaleDateString('en-CA') === today && ['chat.completed', 'voice.completed', 'touch.accepted', 'care.received', 'date.completed', 'intimacy.accepted'].includes(event.type)
+  })
+  const latestFragment = [...(life.fragments || [])].reverse().find(fragment => fragment?.id && !journalState.entries.some(entry => entry.sourceRefs?.includes(fragment.id)))
+  const trigger = chooseJournalTrigger({
+    now,
+    companionState: core,
+    recentEvents: events.slice(-50),
+    existingEntries: journalState.entries,
+    interactionToday,
+    lifeFragment: latestFragment,
+    fragmentSequence: life.fragments?.length || 0
+  })
+  if (!trigger) return null
+  const entry = await companionJournalService.triggerJournalWrite(trigger, { companionState: core, now })
+  await companionCoreStore.mutate(state => {
+    const feedback = applyJournalFeedback(state.emotion, trigger.type)
+    state.emotion = { ...state.emotion, ...feedback, updatedAt: now.toISOString() }
+  })
+  chatWindow?.webContents.send('companion:journal:written', { id: entry.id, type: entry.type, title: entry.title })
+  return entry
 }
 
 async function recordCompanionFact(input) {
   const event = normalizeCompanionEvent({ ...input, id: input.id || `evt-${randomBytes(12).toString('hex')}` })
   const applied = await companionCoreStore.applyEvent(event)
   if (applied.duplicate) return { event, applied, sharedEvent: null }
+  const milestoneState = applied.state?.milestones || { unlocked: [] }
+  const counters = {
+    chat: applied.state?.events?.filter(record => record.event?.type === 'chat.completed').length || 0,
+    days: 0,
+    hours: 0
+  }
+  const milestones = detectMilestones({ state: milestoneState, event, counters })
+  if (milestones.length) {
+    await companionCoreStore.mutate(state => {
+      state.milestones = { unlocked: [...new Set([...(state.milestones?.unlocked || []), ...milestones.map(item => item.id)])], recent: milestones, updatedAt: event.timestamp }
+    })
+    for (const item of milestones) await sharedLifeStore.create('timeline', { title: `里程碑：${item.title}`, sourceEventId: event.id, occurredAt: event.timestamp })
+  }
   const candidateEvents = [event]
   if (applied.stageChange) {
     const stageEvent = normalizeCompanionEvent({ id: `stage-${event.id}-${applied.stageChange.to}`, type: 'relationship.stage', source: 'rule', scope: 'global', timestamp: event.timestamp, metadata: { title: `关系阶段：${applied.stageChange.to}`, from: applied.stageChange.from, to: applied.stageChange.to } })
@@ -372,7 +451,19 @@ async function recordCompanionFact(input) {
     existingSourceEventIds.push(candidateEvent.id)
     if (!sharedEvent || candidateEvent.id === event.id) sharedEvent = created
   }
-  return { event, applied, sharedEvent }
+  return { event, applied, sharedEvent, milestones }
+}
+
+async function extensionSnapshot(now = new Date(), { offlineHours = 0 } = {}) {
+  const [core, shared, life, journal] = await Promise.all([companionCoreStore.load(), sharedLifeStore.snapshot(), lifeSimulationStore.load(), companionJournalStore.load()])
+  const timeContext = getTimeContext(now)
+  const seasonalContext = getSeasonalContext(now)
+  const idleBehavior = chooseIdleBehavior({ emotion: core.emotion, timeContext, life: core.life })
+  const dreamsToday = journal.entries.filter(entry => entry.type === 'dream-journal' && entry.createdAt.slice(0, 10) === now.toISOString().slice(0, 10)).length
+  const dream = createDream({ now, offlineHours, dreamsToday, mode: 'daily', emotion: core.emotion, recentEvents: shared.events.slice(-10) })
+  const jealousy = decayJealousy(core.extensions?.jealousy, now)
+  lastExtensionSnapshot = { timeContext, seasonalContext, idleBehavior, dream, jealousy, milestones: core.milestones || { unlocked: [] }, at: now.toISOString() }
+  return structuredClone(lastExtensionSnapshot)
 }
 
 async function recordCompletedInteraction(input = {}) {
@@ -573,6 +664,14 @@ function startProactiveScheduler() {
       })
       mainWindow?.webContents.send('companion:proactive', enriched)
       chatWindow?.webContents.send('companion:proactive', enriched)
+    } else {
+      const randomEvent = chooseRandomEvent({ now, independence: core.expression.independence, love: core.relationship.love, userActive: idleSeconds < 120, recent: core.extensions?.randomEvents })
+      if (randomEvent) {
+        await companionCoreStore.mutate(state => { state.extensions.randomEvents = [...(state.extensions.randomEvents || []), randomEvent].slice(-50) })
+        const enriched = { type: 'partner.life-fragment', priority: 'low', message: randomEvent.message, randomEvent }
+        mainWindow?.webContents.send('companion:proactive', enriched)
+        chatWindow?.webContents.send('companion:proactive', enriched)
+      }
     }
   }
   proactiveTimer = setInterval(check, 5 * 60_000)
@@ -638,6 +737,10 @@ function startHeartbeat() {
       } catch {}
     }
     if (now.getTime() - lastLifeTickAt >= 30 * 60_000) await advanceLifeSimulation()
+    await maybeWriteJournal(now)
+    const extensions = await extensionSnapshot(now)
+    await companionCoreStore.mutate(state => { state.extensions.idleBehavior = extensions.idleBehavior })
+    mainWindow?.webContents.send('companion:pet-motion', extensions.idleBehavior.motion)
   }
   heartbeatTimer = setInterval(beat, 60_000)
 }
@@ -658,6 +761,28 @@ function installIpc() {
       scope: options?.scope === 'rp' ? 'rp' : options?.scope === 'task' ? 'task' : 'daily',
       detailed: Boolean(options?.detailed)
     })
+  })
+  ipcMain.handle('companion:extensions:snapshot', event => { requireChatSender(event); return extensionSnapshot(new Date()) })
+  ipcMain.handle('companion:touch:apply', async (event, payload = {}) => {
+    if (!mainWindow || event.sender !== mainWindow.webContents) throw new Error('Touch feedback is restricted to the pet window')
+    const core = await companionCoreStore.load()
+    const zone = String(payload.zone || 'body')
+    const dayKey = new Date().toISOString().slice(0, 10)
+    const countKey = `${dayKey}:${zone}`
+    const touchCount = Number(core.extensions?.touchCounts?.[countKey] || 0) + 1
+    const scope = payload.scope === 'rp-private' && chatMode === 'rp' ? 'rp-private' : 'daily'
+    const feedback = resolveTouchFeedback({ zone, stage: core.relationship.stage, touchCount, scope, emotion: core.emotion })
+    if (!feedback.accepted) return feedback
+    await companionCoreStore.mutate(state => {
+      state.extensions.touchCounts = { ...(state.extensions.touchCounts || {}), [countKey]: touchCount }
+      for (const [key, delta] of Object.entries(feedback.emotionDelta || {})) if (key in state.emotion) state.emotion[key] = Math.max(0, Math.min(100, Number(state.emotion[key]) + Number(delta)))
+    })
+    await recordCompanionFact({ type: 'touch.accepted', source: 'user', scope, timestamp: new Date(), metadata: { touch: { zone, count: touchCount, reaction: feedback.reaction } } })
+    const date = new Date().toLocaleDateString('en-CA')
+    const bondResult = applyBondAction(await legacyBondStore.load(), 'touch', date)
+    await legacyBondStore.save(bondResult.state)
+    mainWindow?.webContents.send('companion:pet-motion', 'touch')
+    return { ...feedback, bond: { gained: bondResult.gained, capped: bondResult.capped, state: bondResult.state } }
   })
   ipcMain.handle('companion:shared-life:snapshot', event => { requireChatSender(event); return sharedLifeStore.snapshot() })
   ipcMain.handle('companion:shared-life:create', async (event, payload = {}) => {
@@ -705,7 +830,7 @@ function installIpc() {
       const recorded = await recordCompanionFact(result.relationshipEvent)
       if (recorded.sharedEvent) {
         plan = await sharedLifeStore.update('dates', current.id, { sourceEventId: recorded.event.id, linkedEventId: recorded.sharedEvent.id })
-        await companionJournalService.recordSharedEvent(recorded.sharedEvent)
+
         const candidate = anniversaryCandidate({ id: recorded.sharedEvent.id, type: 'first-date', title: recorded.sharedEvent.title, occurredAt: recorded.sharedEvent.occurredAt }, { existingSourceEventIds: snapshot.anniversaries.map(item => item.sourceEventId) })
         if (candidate) await sharedLifeStore.create('anniversaries', candidate)
       }
@@ -746,8 +871,30 @@ function installIpc() {
     return removed
   })
   ipcMain.handle('companion:journal:list', event => { requireChatSender(event); return companionJournalStore.list() })
+  ipcMain.handle('companion:journal:listByType', (event, type) => { requireChatSender(event); return companionJournalStore.listByType(String(type || '')) })
+  ipcMain.handle('companion:journal:trigger', async (event, payload = {}) => {
+    requireChatSender(event)
+    const type = String(payload.type || 'fragment')
+    const trigger = { type, promptContext: '用户通过日记调试入口请求记录当前状态。', sourceRefs: [] }
+    const state = await companionCoreStore.load()
+    return companionJournalService.triggerJournalWrite(trigger, { companionState: state, now: new Date(), allowGeneration: false })
+  })
   ipcMain.handle('companion:journal:remove', (event, id) => { requireChatSender(event); return companionJournalStore.remove(String(id || '')) })
   ipcMain.handle('companion:journal:enabled', (event, enabled) => { requireChatSender(event); return companionJournalStore.setEnabled(Boolean(enabled)) })
+  ipcMain.handle('companion:worldbook:list', event => { requireChatSender(event); return worldbookStore.list() })
+  ipcMain.handle('companion:worldbook:save', (event, value = {}) => { requireChatSender(event); return worldbookStore.save(value) })
+  ipcMain.handle('companion:worldbook:remove', (event, id) => { requireChatSender(event); return worldbookStore.remove(String(id || '')) })
+  ipcMain.handle('companion:worldbook:import', (event, value = {}) => { requireChatSender(event); return worldbookStore.importFromSillyTavern(value) })
+  ipcMain.handle('companion:preset:list', event => { requireChatSender(event); return configPresetStore.list() })
+  ipcMain.handle('companion:preset:save', (event, value = {}) => { requireChatSender(event); return configPresetStore.save(value) })
+  ipcMain.handle('companion:preset:remove', (event, id) => { requireChatSender(event); return configPresetStore.remove(String(id || '')) })
+  ipcMain.handle('companion:preset:activate', async (event, id) => {
+    requireChatSender(event)
+    const state = await companionCoreStore.load()
+    const result = await configPresetStore.activate(String(id || ''), { relationship: state.relationship })
+    await companionCoreStore.mutate(core => { core.expression = result.preferences.companion.expression })
+    return result
+  })
   ipcMain.handle('companion:life:get', event => { requireChatSender(event); return lifeSimulationStore.load() })
   ipcMain.handle('companion:reality-links:get', event => { requireChatSender(event); return realityPermissions() })
   ipcMain.handle('companion:reality-links:set', async (event, changes = {}) => {
@@ -1169,6 +1316,7 @@ app.whenReady().then(async () => {
   sharedLifeStore = new SharedLifeStore(userData, { direct: true })
   lifeSimulationStore = new LifeSimulationStore(userData, { direct: true })
   companionJournalStore = new CompanionJournalStore(userData, { direct: true })
+  worldbookStore = new WorldbookStore(userData, { direct: true })
   companionJournalService = new CompanionJournalService({ store: companionJournalStore })
   legacyBondStore = new BondStore(bondFile)
   const legacyProactiveStore = new ProactiveStore(proactiveFile)
@@ -1179,6 +1327,7 @@ app.whenReady().then(async () => {
   proactiveStore = new ProactiveStore(proactiveFile, { companionStore: companionCoreStore })
   timemapStore = new TimemapStore(timemapFile, { companionStore: companionCoreStore })
   workspacePreferencesStore = new WorkspacePreferencesStore(join(app.getPath('userData'), 'workspace-preferences.json'))
+  configPresetStore = new ConfigPresetStore(userData, { direct: true, workspacePreferencesStore })
   const initialWorkspacePreferences = await workspacePreferencesStore.load()
   await companionCoreStore.mutate(state => { state.expression = initialWorkspacePreferences.companion.expression })
   chatSessionStore = new ChatSessionStore(join(app.getPath('userData'), 'chat-sessions.json'))
@@ -1223,7 +1372,8 @@ app.whenReady().then(async () => {
   installIpc()
   createTray()
   await createWindow()
-  if (!process.env.COMPANION_SMOKE_SCREENSHOT && !process.env.COMPANION_SMOKE_CHAT_SCREENSHOT) {
+  const workspaceSmoke = Boolean(process.env.COMPANION_SMOKE_WORKSPACE_SCREENSHOT)
+  if (!workspaceSmoke && !process.env.COMPANION_SMOKE_SCREENSHOT && !process.env.COMPANION_SMOKE_CHAT_SCREENSHOT) {
     await createMiniChatWindow({ collapsed: true })
   }
   activityTracker = new ActivityTracker({ root: voiceRoot })

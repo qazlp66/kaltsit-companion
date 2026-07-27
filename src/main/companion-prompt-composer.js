@@ -27,7 +27,7 @@ function filteredEvents(sharedLife, mode) {
     .filter(Boolean)
 }
 
-export function composeCompanionPrompt({ basePrompt = '', mode = 'daily', coreState = {}, sharedLife = {}, lifeState, rpPrivateText = '' } = {}) {
+export function composeCompanionPrompt({ basePrompt = '', mode = 'daily', coreState = {}, sharedLife = {}, lifeState, rpPrivateText = '', matchedWorldbooks = [], journalClues = [], timeContext, seasonalContext, idleBehavior, dream, jealousy } = {}) {
   const safeMode = ['task', 'daily', 'rp'].includes(mode) ? mode : 'daily'
   const relationship = normalizeRelationshipState(coreState.relationship)
   const emotion = normalizeEmotionState(coreState.emotion)
@@ -37,6 +37,8 @@ export function composeCompanionPrompt({ basePrompt = '', mode = 'daily', coreSt
   const life = lifeState || coreState.life || {}
   const topics = filteredTopics(sharedLife, safeMode)
   const events = filteredEvents(sharedLife, safeMode)
+  const worldbookContext = (Array.isArray(matchedWorldbooks) ? matchedWorldbooks : []).slice(0, 12).map(item => text(item?.content, 700)).filter(Boolean)
+  const safeJournalClues = (Array.isArray(journalClues) ? journalClues : []).slice(0, 2).map(item => text(`${item?.title || ''}：${item?.summary || ''}`, 180)).filter(Boolean)
   const blocks = [
     text(basePrompt, 2200),
     '【伴侣连续性】',
@@ -47,6 +49,13 @@ export function composeCompanionPrompt({ basePrompt = '', mode = 'daily', coreSt
     safeMode === 'task' ? '当前为任务视图：保持任务、隐私和工具确认优先，不注入或推断 RP 成人状态。' : null,
     topics.length ? `未完话题：${topics.join('；')}` : null,
     events.length ? `近期重要共同经历：${events.join('；')}` : null,
+    worldbookContext.length ? `【伴侣设定与连续性】\n${worldbookContext.map(item => `- ${item}`).join('\n')}` : null,
+    safeJournalClues.length ? `【近期日记线索】\n${safeJournalClues.map(item => `- ${item}`).join('\n')}` : null,
+    timeContext ? `当前时段：${text(timeContext.timeOfDay, 40)}；氛围：${text(timeContext.ambientMood, 100)}；表达提示：${text(timeContext.greetingStyle, 150)}。` : null,
+    seasonalContext ? `当前季节：${text(seasonalContext.season, 40)}；季节提示：${text(seasonalContext.greetingStyle, 150)}${seasonalContext.festival?.label ? `；节日：${text(seasonalContext.festival.label, 50)}` : ''}。` : null,
+    idleBehavior ? `当前待机行为：${text(idleBehavior.id, 40)}。可以自然体现，但不要逐字报告状态机。` : null,
+    dream ? `梦境线索：${text(dream.text, 300)}。明确这是梦，不得当作现实事实。` : null,
+    jealousy ? `克制在意：${text(jealousy.dialogue, 220)}。不限制用户现实社交，不惩罚、不威胁、不要求排他。` : null,
     safeMode === 'rp' && rpPrivateText ? `【RP 私有连续性】\n${text(rpPrivateText, 800)}` : null
   ].filter(Boolean)
   return blocks.join('\n').slice(0, 4000)

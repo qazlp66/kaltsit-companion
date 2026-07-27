@@ -1,6 +1,6 @@
 import { spawn } from 'node:child_process'
 import { createHash, randomUUID } from 'node:crypto'
-import { existsSync } from 'node:fs'
+import { existsSync, statSync } from 'node:fs'
 import { mkdir, readFile, unlink, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -29,8 +29,20 @@ export function inferSpeechProsody(value) {
   return { emotion: 'auto', speed: 0.98, pitch: 0, vol: 1 }
 }
 
-export function selectTranscriptionModel(modelDir, exists = existsSync) {
-  return exists(join(modelDir, 'small', 'model.bin')) ? 'small' : 'base'
+export function isCompleteTranscriptionModel(modelPath, stat = statSync) {
+  try {
+    const config = stat(join(modelPath, 'config.json'))
+    const binary = stat(join(modelPath, 'model.bin'))
+    return config.isFile() && binary.isFile() && binary.size >= 1_000_000
+  } catch {
+    return false
+  }
+}
+
+export function selectTranscriptionModel(modelDir, stat = statSync) {
+  if (isCompleteTranscriptionModel(join(modelDir, 'small'), stat)) return 'small'
+  if (isCompleteTranscriptionModel(join(modelDir, 'base'), stat)) return 'base'
+  return null
 }
 
 export function extensionForMime(mime = '') {
@@ -145,25 +157,25 @@ export class VoiceBackend {
     this.transcribeScript = join(root, 'scripts', 'transcribe_audio.py')
     this.transcribeWorkerScript = join(root, 'scripts', 'transcribe_worker.py')
     this.asrModel = selectTranscriptionModel(this.modelDir)
-    this.transcriber = new PersistentTranscriber({
+    this.transcriber = this.asrModel ? new PersistentTranscriber({
       python: this.tools.python,
       script: this.transcribeWorkerScript,
       modelDir: this.modelDir,
       model: this.asrModel,
       spawnImpl,
       env: { ...process.env, PYTHONPATH: '', HF_ENDPOINT: env.HF_ENDPOINT || 'https://hf-mirror.com' }
-    })
+    }) : null
   }
 
   capabilities() {
-    const asr = existsSync(this.tools.python) && existsSync(this.transcribeWorkerScript)
+    const asr = Boolean(this.asrModel && existsSync(this.tools.python) && existsSync(this.transcribeWorkerScript))
     const edgeAvailable = Boolean(this.edgeSynthesizer) || existsSync(this.tools.edgeTts)
     const ttsEngine = this.minimax.configured ? `MiniMax ${this.minimax.model}` : 'Edge TTS'
     return {
       asr,
       tts: this.minimax.configured || edgeAvailable,
       engine: `faster-whisper + ${ttsEngine}`,
-      asrEngine: `faster-whisper-${this.asrModel}`,
+      asrEngine: this.asrModel ? `faster-whisper-${this.asrModel}` : null,
       ttsEngine: this.minimax.configured ? `minimax-${this.minimax.model}` : 'edge-tts',
       realtimeTts: this.minimax.configured,
       realtimeTtsEngine: this.minimax.configured ? `minimax-${this.minimax.realtimeModel}-websocket` : null,
@@ -173,6 +185,7 @@ export class VoiceBackend {
   }
 
   async transcribe(value, mimeType = 'audio/webm') {
+    if (!this.transcriber) throw new Error('本地语音模型不完整，请重新安装语音模型')
     const buffer = validateAudioPayload(value)
     await mkdir(this.tempDir, { recursive: true })
     const audioPath = join(this.tempDir, `${randomUUID()}${extensionForMime(mimeType)}`)
@@ -188,7 +201,7 @@ export class VoiceBackend {
   }
 
   warmup() {
-    return this.transcriber.start()
+    return this.transcriber ? this.transcriber.start() : Promise.resolve(false)
   }
 
   dispose() {

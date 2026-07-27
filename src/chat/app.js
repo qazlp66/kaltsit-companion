@@ -48,6 +48,7 @@ function activateExclusiveTabs(selector, panelAttribute, activeValue) {
 
 function applyWorkspacePreferences(preferences) {
   workspacePreferences = preferences
+  if (!mediaRecorder) vad = createListeningVad(preferences)
   const layout = preferences.layout
   const panels = responsivePanelState({ width: window.innerWidth, leftCollapsed: layout.leftCollapsed, rightCollapsed: layout.rightCollapsed, compactOpen: compactPanelOpen })
   document.documentElement.style.setProperty('--left-width', `${layout.leftWidth}px`)
@@ -255,7 +256,15 @@ let realtimeChannel = null
 let realtimeResponseText = ''
 let realtimeAssistantItemId = null
 let selectedMicrophoneId = localStorage.getItem('kaltsit-microphone-id') || ''
-const vad = createAudioTurnDetector({ threshold: 0.012, minSpeechMs: 240, silenceMs: 700, prerollMs: 300 })
+function createListeningVad(preferences = workspacePreferences) {
+  return createAudioTurnDetector({
+    threshold: preferences?.voice?.noiseGate ?? 0.018,
+    minSpeechMs: 240,
+    silenceMs: preferences?.voice?.silenceMs ?? 700,
+    prerollMs: preferences?.voice?.prerollMs ?? 300
+  })
+}
+let vad = createListeningVad()
 const bargeVad = createAudioTurnDetector({ threshold: 0.012, minSpeechMs: 220, silenceMs: 450 })
 
 function cleanError(error) {
@@ -838,7 +847,8 @@ function monitorVoiceActivity() {
   if (now - listeningArmedAt < 450) {
     listeningNoiseFloor = listeningNoiseFloor * 0.85 + rms * 0.15
   }
-  const noiseGate = Math.max(0.018, listeningNoiseFloor * 2.4)
+  const configuredNoiseGate = workspacePreferences?.voice?.noiseGate ?? 0.018
+  const noiseGate = Math.max(configuredNoiseGate, listeningNoiseFloor * 2.4)
   const gatedRms = now - listeningArmedAt < 450 || rms < noiseGate ? 0 : rms
   const result = vad.update(gatedRms, now)
   if (!result.hasSpeech && gatedRms === 0 && rms < 0.05) {
@@ -896,6 +906,7 @@ async function startListening() {
   if (mediaRecorder) return
   try {
     await ensureCapture()
+    vad = createListeningVad(workspacePreferences)
     vad.reset()
     submitRecording = false
     const mimeType = preferredAudioMime()

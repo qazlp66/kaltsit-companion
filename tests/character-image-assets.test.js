@@ -50,3 +50,20 @@ test('user-approved appearance turnarounds are preserved byte-for-byte in both p
     assert.equal(sha256(current), sha256(live2d), characterPath)
   }
 })
+
+test('extended character pack preserves all 36 reviewed transparent assets', async () => {
+  const extendedRoot = join(characterRoot, 'extended')
+  const manifest = JSON.parse(await readFile(join(extendedRoot, 'manifest.json'), 'utf8'))
+  assert.equal(manifest.assets.length, 36)
+  assert.equal(new Set(manifest.assets.map(item => item.id)).size, 36)
+  assert.deepEqual(
+    Object.fromEntries(['expressions', 'default-actions', 'memory-modes', 'config-profiles', 'outfit-actions'].map(group => [group, manifest.assets.filter(item => item.group === group).length])),
+    { expressions: 12, 'default-actions': 8, 'memory-modes': 4, 'config-profiles': 4, 'outfit-actions': 8 }
+  )
+  for (const entry of manifest.assets) {
+    const buffer = await readFile(join(extendedRoot, entry.file))
+    assert.equal(entry.mode, 'RGBA', entry.file)
+    assert.equal(sha256(buffer), entry.sha256, `${entry.file} hash`)
+    assert.deepEqual(pngDimensions(buffer), { width: entry.width, height: entry.height }, `${entry.file} dimensions`)
+  }
+})

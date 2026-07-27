@@ -1,5 +1,6 @@
 import { SpriteRenderer } from './sprite-renderer.js'
 import { Live2DRenderer } from './live2d-renderer.js'
+import { SpineRenderer, loadSpineRuntime } from './spine-renderer.js'
 import { normalizePetScale } from '../core/pet-scale.js'
 
 const pet = document.querySelector('#pet')
@@ -80,11 +81,12 @@ async function applyPetScale(value) {
 }
 
 function renderMotion(state = 'idle') {
-  const next = ['idle', 'listening', 'thinking', 'tool', 'speaking', 'proactive', 'touch', 'feed', 'error'].includes(state) ? state : 'idle'
+  const idleMotions = ['idle-dozing', 'idle-reading', 'idle-stretching', 'idle-head-tilt', 'idle-hair-touch', 'idle-humming', 'idle-daydreaming', 'idle-organize']
+  const next = ['idle', ...idleMotions, 'listening', 'thinking', 'tool', 'speaking', 'proactive', 'touch', 'feed', 'error'].includes(state) ? state : 'idle'
   shell.dataset.motion = next
-  const action = { idle: 'idle', listening: 'paw', thinking: 'work', tool: 'work', speaking: 'wave', proactive: 'heart', touch: 'cuddle', feed: 'drink', error: 'stern' }[next]
+  const action = { idle: 'idle', 'idle-dozing': 'cuddle', 'idle-reading': 'work', 'idle-stretching': 'wave', 'idle-head-tilt': 'paw', 'idle-hair-touch': 'paw', 'idle-humming': 'heart', 'idle-daydreaming': 'idle', 'idle-organize': 'work', listening: 'paw', thinking: 'work', tool: 'work', speaking: 'wave', proactive: 'heart', touch: 'cuddle', feed: 'drink', error: 'stern' }[next]
   if (next === 'idle') renderer?.setAction?.('idle')
-  else renderer?.play?.(action, next === 'proactive' ? 2600 : 2200)
+  else renderer?.play?.(action, idleMotions.includes(next) ? 6000 : next === 'proactive' ? 2600 : 2200)
 }
 
 function renderBackgroundVoice(state = {}) {
@@ -162,16 +164,21 @@ async function boot() {
 }
 
 document.querySelector('#touch').addEventListener('click', async () => {
-  const result = await window.companion.applyBondAction('touch')
-  renderState(result.state)
-  renderer?.play(result.state.trust >= 800 ? 'heart' : 'paw', 1800)
-  showBubble(result.capped ? '今天的互动记录已经足够。' : `亲密度 +${result.gained}。不要得意忘形，博士。`)
+  const feedback = await window.companion.applyTouch({ zone: 'head', scope: 'daily' })
+  const result = feedback.bond
+  if (result?.state) renderState(result.state)
+  renderer?.play(result?.state?.trust >= 800 ? 'heart' : 'paw', 1800)
+  showBubble(feedback?.dialogue || (result?.capped ? '今天的互动记录已经足够。' : `亲密度 +${result?.gained || 0}。不要得意忘形，博士。`))
 })
 document.querySelector('#feed').addEventListener('click', async () => {
   const result = await window.companion.applyBondAction('feed')
   renderState(result.state)
   renderer?.play('drink', 2300)
   showBubble(result.capped ? '今天的补给次数已经达到上限。' : `补给已接收。亲密度 +${result.gained}。`)
+})
+document.querySelector('#sprite').addEventListener('click', async () => {
+  await activateSprite()
+  showBubble('已切换回小人形态。')
 })
 document.querySelector('#quick-chat').addEventListener('click', () => window.companion.toggleMiniChat())
 document.querySelector('#chat').addEventListener('click', () => window.companion.toggleChat())
@@ -208,6 +215,31 @@ document.querySelector('#model').addEventListener('click', async () => {
   } catch (error) {
     await activateSprite()
     showBubble(`Live2D 加载失败，已恢复图集：${error.message}`)
+  }
+})
+document.querySelector('#spine').addEventListener('click', async () => {
+  try {
+    const spineBtn = document.querySelector('#spine')
+    spineBtn.disabled = true
+    spineBtn.querySelector('span').textContent = '加载中'
+    await loadSpineRuntime()
+    const spine = new SpineRenderer(pet)
+    pet.style.backgroundImage = 'none'
+    await spine.load({
+      skel: new URL('../../assets/spine/kaltsit-esperanta/dyn_illust_char_1052_kalts2.skel', import.meta.url).href,
+      atlas: new URL('../../assets/spine/kaltsit-esperanta/dyn_illust_char_1052_kalts2.atlas', import.meta.url).href,
+      hideSlotPrefix: 'ST_'
+    })
+    await renderer?.destroy?.()
+    renderer = spine
+    showBubble('思衡托 Spine 模型已加载。动作映射已启用。')
+    spineBtn.querySelector('span').textContent = '思衡托'
+    spineBtn.disabled = false
+  } catch (error) {
+    document.querySelector('#spine').querySelector('span').textContent = '思衡托'
+    document.querySelector('#spine').disabled = false
+    await activateSprite()
+    showBubble(`Spine 加载失败，已恢复图集：${error.message}`)
   }
 })
 document.querySelector('#hide').addEventListener('click', () => window.companion.windowAction('hide'))

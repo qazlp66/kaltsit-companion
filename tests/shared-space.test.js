@@ -25,3 +25,14 @@ test('shared space markup is Phase A card space with reserved room data and resp
   assert.match(css, /980px/)
   assert.doesNotMatch(html, /canvas[^>]+room|room-engine/)
 })
+
+test('shared space manages companion worldbooks, presets and typed journal cards', async () => {
+  const source = await readFile(new URL('../src/chat/shared-space.js', import.meta.url), 'utf8')
+  assert.match(source, /伴侣设定与连续性/)
+  assert.match(source, /导入 SillyTavern/)
+  assert.match(source, /配置预设/)
+  assert.match(source, /listWorldbooks\(\)/)
+  assert.match(source, /importWorldbook/)
+  assert.match(source, /activatePreset/)
+  assert.match(source, /journal-type-/)
+})
