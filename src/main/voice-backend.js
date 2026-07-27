@@ -21,12 +21,13 @@ export function normalizeTranscriptionText(value) {
 }
 
 export function inferSpeechProsody(value) {
-  const text = String(value || '')
-  if (/警告|危险|立即停止|严重错误|不可以/.test(text)) return { emotion: 'auto', speed: 0.98, pitch: -1, vol: 1.04 }
-  if (/哈哈|开心|高兴|太好了|恭喜|喜欢|欢迎/.test(text)) return { emotion: 'auto', speed: 1.02, pitch: 1, vol: 1.01 }
-  if (/抱歉|难过|遗憾|失望|辛苦|疲惫|别怕/.test(text)) return { emotion: 'auto', speed: 0.94, pitch: -1, vol: 0.98 }
-  if (/真的吗|竟然|居然|没想到|怎么会/.test(text)) return { emotion: 'auto', speed: 1.01, pitch: 1, vol: 1 }
-  return { emotion: 'auto', speed: 0.98, pitch: 0, vol: 1 }
+  const text = String(value || '').replace(/\s+/g, '')
+  if (/警告|危险|立刻停下|立即停止|危及|严重错误|绝对不可以/.test(text)) return { emotion: 'angry', speed: 0.94, pitch: -2, vol: 1.08 }
+  if (/很遗憾|已经离开|没能救|失去|牺牲|去世/.test(text)) return { emotion: 'sad', speed: 0.9, pitch: -2, vol: 0.96 }
+  if (/很高兴|平安回来|太好了|值得庆祝|做得很好|我为你高兴/.test(text)) return { emotion: 'happy', speed: 1, pitch: 1, vol: 1.03 }
+  if (/辛苦了|先休息|别怕|我会留在这里|慢慢来|不用勉强/.test(text)) return { emotion: 'auto', speed: 0.93, pitch: -1, vol: 0.99 }
+  if (/真的吗|竟然|居然|没想到|怎么会/.test(text)) return { emotion: 'auto', speed: 0.99, pitch: 1, vol: 1.01 }
+  return { emotion: 'auto', speed: 0.97, pitch: 0, vol: 1 }
 }
 
 export function isCompleteTranscriptionModel(modelPath, stat = statSync) {

@@ -975,7 +975,8 @@ function installIpc() {
   }))
   ipcMain.handle('companion:voice:realtime-session', (_event, payload = {}) => {
     const instructions = String(payload.instructions || CHARACTER_PROMPT).slice(0, 8000)
-    return realtimeBroker.createSession({ instructions })
+    const voicePreferences = workspacePreferencesStore.get().voice
+    return realtimeBroker.createSession({ instructions, voicePreferences })
   })
   ipcMain.handle('companion:voice:transcribe', async (_event, payload = {}) => {
     const audio = Buffer.from(payload.audio || [])

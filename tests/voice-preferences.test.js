@@ -9,5 +9,5 @@ test('voice customization clamps ASR, interruption and TTS controls', () => {
 })
 
 test('voice customization provides recommended defaults', () => {
-  assert.deepEqual(normalizeVoicePreferences(), { silenceMs: 700, prerollMs: 300, noiseGate: 0.018, bargeIn: true, bargeThreshold: 0.012, speed: 0.98, pitch: 0, volume: 1, progressSpeech: 'final-only' })
+  assert.deepEqual(normalizeVoicePreferences(), { silenceMs: 1100, prerollMs: 450, noiseGate: 0.018, bargeIn: true, bargeThreshold: 0.012, speed: 0.98, pitch: 0, volume: 1, progressSpeech: 'final-only' })
 })

@@ -1,5 +1,10 @@
 const DEFAULT_MODEL = 'gpt-realtime-2.1-mini'
 
+function clamp(value, min, max, fallback) {
+  const number = Number(value)
+  return Number.isFinite(number) ? Math.max(min, Math.min(max, number)) : fallback
+}
+
 export function realtimeCredentialsFromEnv(env = {}) {
   const values = [
     ...String(env.OPENAI_REALTIME_API_KEYS || '').split(','),
@@ -16,8 +21,13 @@ export function realtimeCredentialsFromEnv(env = {}) {
 export function buildRealtimeSessionConfig({
   model = DEFAULT_MODEL,
   instructions = '',
-  transcriptionModel = 'gpt-4o-transcribe'
+  transcriptionModel = 'gpt-4o-transcribe',
+  voicePreferences = {}
 } = {}) {
+  const silenceMs = Math.round(clamp(voicePreferences.silenceMs, 300, 2000, 1100))
+  const prerollMs = Math.round(clamp(voicePreferences.prerollMs, 100, 800, 450))
+  const noiseGate = clamp(voicePreferences.noiseGate, 0.005, 0.08, 0.018)
+  const threshold = Math.round(clamp(0.48 + noiseGate * 5, 0.5, 0.8, 0.57) * 100) / 100
   return {
     type: 'session.update',
     session: {
@@ -35,9 +45,9 @@ export function buildRealtimeSessionConfig({
           },
           turn_detection: {
             type: 'server_vad',
-            threshold: 0.62,
-            prefix_padding_ms: 500,
-            silence_duration_ms: 800,
+            threshold,
+            prefix_padding_ms: prerollMs,
+            silence_duration_ms: silenceMs,
             create_response: true,
             interrupt_response: true
           }

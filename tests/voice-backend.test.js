@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { readFile } from 'node:fs/promises'
-import { extensionForMime, isCompleteTranscriptionModel, normalizeTranscriptionText, resolveVoiceTools, selectTranscriptionModel, validateAudioPayload } from '../src/main/voice-backend.js'
+import { extensionForMime, inferSpeechProsody, isCompleteTranscriptionModel, normalizeTranscriptionText, resolveVoiceTools, selectTranscriptionModel, validateAudioPayload } from '../src/main/voice-backend.js'
 
 test('voice backend maps browser audio MIME types to safe file extensions', () => {
   assert.equal(extensionForMime('audio/webm;codecs=opus'), '.webm')
@@ -29,6 +29,14 @@ test('voice backend rejects empty and oversized microphone payloads', () => {
 test('voice transcription preserves Chinese text and repairs the configured persona name', () => {
   assert.equal(normalizeTranscriptionText(' 开尔西博士正在罗德岛 '), '凯尔希博士正在罗德岛')
   assert.equal(normalizeTranscriptionText('今天测试语音识别'), '今天测试语音识别')
+})
+
+test('speech prosody uses restrained but audible character emotions from full intent', () => {
+  assert.deepEqual(inferSpeechProsody('博士，任务完成了。我很高兴你平安回来。'), { emotion: 'happy', speed: 1, pitch: 1, vol: 1.03 })
+  assert.deepEqual(inferSpeechProsody('警告。立刻停下，这会危及你的生命。'), { emotion: 'angry', speed: 0.94, pitch: -2, vol: 1.08 })
+  assert.deepEqual(inferSpeechProsody('我很遗憾。她已经离开了。'), { emotion: 'sad', speed: 0.9, pitch: -2, vol: 0.96 })
+  assert.deepEqual(inferSpeechProsody('辛苦了，先休息。我会留在这里。'), { emotion: 'auto', speed: 0.93, pitch: -1, vol: 0.99 })
+  assert.deepEqual(inferSpeechProsody('开始分析当前任务。'), { emotion: 'auto', speed: 0.97, pitch: 0, vol: 1 })
 })
 
 test('voice backend rejects Git LFS pointer stubs and prefers a complete local model', () => {
