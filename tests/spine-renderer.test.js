@@ -50,12 +50,16 @@ test('SpineRenderer exposes one semantic play method without overriding it', () 
   assert.equal(typeof renderer.playAction, 'function')
 })
 
-test('Spine fit keeps the official composition above the lower HUD safe area', () => {
-  assert.deepEqual(calculateSpineFit({ x: -100, y: -50, width: 500, height: 400 }, 306, 440), {
-    scale: 0.5306,
-    x: 77.41,
-    y: 236.29
+test('Spine fit enlarges the isolated character while preserving its bottom-center anchor', () => {
+  assert.deepEqual(calculateSpineFit({ x: -100, y: -50, width: 500, height: 400 }, 306, 440, 1.55), {
+    scale: 0.8224,
+    x: 45.63,
+    y: 134.15
   })
+})
+
+test('Esperanta integration requests the reviewed 155 percent subject scale', () => {
+  assert.match(petSource, /subjectScale:\s*1\.55/)
 })
 
 test('pet HUD exposes an explicit sprite switch that restores the small character', () => {

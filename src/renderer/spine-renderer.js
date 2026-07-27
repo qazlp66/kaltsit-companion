@@ -74,12 +74,12 @@ function rounded(value) {
   return Math.round(value * 100) / 100
 }
 
-export function calculateSpineFit(bounds, width, height) {
+export function calculateSpineFit(bounds, width, height, subjectScale = 1) {
   const safeBottom = 18
-  const scale = Math.min(width / bounds.width, height / bounds.height) * 0.85 * 1.02
+  const scale = Math.min(width / bounds.width, height / bounds.height) * 0.85 * 1.02 * subjectScale
   return {
     scale: Math.round(scale * 10000) / 10000,
-    x: rounded((width - bounds.width * scale) / 2 - bounds.x * scale + 4),
+    x: rounded((width - bounds.width * scale) / 2 - bounds.x * scale + (subjectScale > 1 ? 16 : 4)),
     y: rounded(height - safeBottom - bounds.height * scale - bounds.y * scale)
   }
 }
@@ -158,6 +158,7 @@ export class SpineRenderer {
     this._animations = this.spine.state?.data?.skeletonData?.animations?.map(a => a.name) || []
     this._skins = this.spine.skeleton?.data?.skins?.map(s => s.name) || []
     this._hiddenSlotPrefix = modelDef.hideSlotPrefix || ''
+    this._subjectScale = Math.max(1, Math.min(2, Number(modelDef.subjectScale) || 1))
 
     // Default to idle animation
     const idleAnim = pickSpineAnimation(this._animations, 'idle')
@@ -238,7 +239,7 @@ export class SpineRenderer {
       return
     }
 
-    const fit = calculateSpineFit(bounds, w, h)
+    const fit = calculateSpineFit(bounds, w, h, this._subjectScale)
     this.spine.scale.set(fit.scale)
     this.spine.position.set(fit.x, fit.y)
   }
@@ -362,6 +363,7 @@ export class SpineRenderer {
     this._animations = []
     this._skins = []
     this._hiddenSlotPrefix = ''
+    this._subjectScale = 1
   }
 }
 

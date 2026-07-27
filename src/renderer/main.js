@@ -228,7 +228,8 @@ document.querySelector('#spine').addEventListener('click', async () => {
     await spine.load({
       skel: new URL('../../assets/spine/kaltsit-esperanta/dyn_illust_char_1052_kalts2.skel', import.meta.url).href,
       atlas: new URL('../../assets/spine/kaltsit-esperanta/dyn_illust_char_1052_kalts2.atlas', import.meta.url).href,
-      hideSlotPrefix: 'ST_'
+      hideSlotPrefix: 'ST_',
+      subjectScale: 1.55
     })
     await renderer?.destroy?.()
     renderer = spine
