@@ -44,6 +44,11 @@ export class WorkspacePreferencesStore {
     for (const key of ['layout', 'appearance', 'routing', 'voice', 'tools', 'proactive', 'memory', 'shortcuts', 'rp']) {
       merged[key] = { ...(current[key] || {}), ...(changes?.[key] || {}) }
     }
+    merged.companion = {
+      ...(current.companion || {}),
+      ...(changes?.companion || {}),
+      expression: { ...(current.companion?.expression || {}), ...(changes?.companion?.expression || {}) }
+    }
     return this.save(merged)
   }
 

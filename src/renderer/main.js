@@ -80,9 +80,9 @@ async function applyPetScale(value) {
 }
 
 function renderMotion(state = 'idle') {
-  const next = ['idle', 'listening', 'thinking', 'speaking', 'proactive', 'touch', 'feed', 'error'].includes(state) ? state : 'idle'
+  const next = ['idle', 'listening', 'thinking', 'tool', 'speaking', 'proactive', 'touch', 'feed', 'error'].includes(state) ? state : 'idle'
   shell.dataset.motion = next
-  const action = { idle: 'idle', listening: 'paw', thinking: 'work', speaking: 'wave', proactive: 'heart', touch: 'cuddle', feed: 'drink', error: 'stern' }[next]
+  const action = { idle: 'idle', listening: 'paw', thinking: 'work', tool: 'work', speaking: 'wave', proactive: 'heart', touch: 'cuddle', feed: 'drink', error: 'stern' }[next]
   if (next === 'idle') renderer?.setAction?.('idle')
   else renderer?.play?.(action, next === 'proactive' ? 2600 : 2200)
 }

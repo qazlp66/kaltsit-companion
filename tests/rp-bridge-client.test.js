@@ -34,3 +34,21 @@ test('RP bridge sanitizes trailing slash from endpoint', () => {
   const bridge = new RPBridgeClient({ endpoint: 'https://rp.example.com/' })
   assert.equal(bridge.endpoint, 'https://rp.example.com')
 })
+
+test('RP bridge writes only canonical multi-worldbook settings', async () => {
+  let requestBody
+  const bridge = new RPBridgeClient({
+    endpoint: 'https://rp.example.com',
+    adultConfirmed: true,
+    fetchImpl: async (_url, init) => {
+      requestBody = JSON.parse(init.body)
+      return new Response(JSON.stringify({ ok: true, reply: '收到' }), { status: 200 })
+    }
+  })
+  await bridge.chat({
+    messages: [{ role: 'user', content: '继续' }],
+    rpSettings: { worldbook_preset: '旧世界书', worldbook_presets: ['新世界书', '新世界书'] }
+  })
+  assert.deepEqual(requestBody.rp_settings.worldbook_presets, ['新世界书'])
+  assert.equal('worldbook_preset' in requestBody.rp_settings, false)
+})

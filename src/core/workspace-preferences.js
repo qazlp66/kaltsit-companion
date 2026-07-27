@@ -4,6 +4,8 @@ import { normalizeThemePreferences } from './theme-preferences.js'
 import { normalizeVoicePreferences } from './voice-preferences.js'
 import { normalizePrivacyPreferences, normalizeShortcutPreferences } from './customization-preferences.js'
 import { normalizeToolPermissions } from './tool-permissions.js'
+import { normalizeCompanionExpressionProfile } from './companion-expression-profile.js'
+import { normalizeRealityLinkPermissions } from './reality-link-permissions.js'
 
 const oneOf = (value, allowed, fallback) => allowed.includes(value) ? value : fallback
 const clamp = (value, min, max, fallback) => {
@@ -23,6 +25,7 @@ export function normalizeWorkspacePreferences(value = {}) {
   const memory = value?.memory || {}
   const shortcuts = value?.shortcuts || {}
   const rp = value?.rp || {}
+  const companion = value?.companion || {}
   return {
     version: 1,
     layout: {
@@ -47,6 +50,10 @@ export function normalizeWorkspacePreferences(value = {}) {
     },
     memory: normalizePrivacyPreferences(memory),
     shortcuts: normalizeShortcutPreferences(shortcuts),
+    companion: {
+      expression: normalizeCompanionExpressionProfile(companion.expression),
+      realityLinks: normalizeRealityLinkPermissions(companion.realityLinks)
+    },
     rp: {
       model: oneOf(rp.model, RP_MODELS, 'MiniMax-M2.7'),
       parameter_profile: oneOf(rp.parameter_profile, PARAMETER_PROFILES, 'balanced'),

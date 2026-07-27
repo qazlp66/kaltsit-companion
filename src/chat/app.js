@@ -4,9 +4,42 @@ import { initialVoiceSession, reduceVoiceSession } from '../core/voice-session.j
 import { shouldSpeakProactive } from '../core/proactive-preferences.js'
 import { renderMarkdown } from './markdown.js'
 import { initialToolCardState, reduceToolCardState, toolCardView } from './tool-card.js'
+import { mountCompanionPanel } from './companion-panel.js'
+import { mountSharedSpace } from './shared-space.js'
+import { responsivePanelState } from '../core/responsive-workbench.js'
 
 const workbenchShell = document.querySelector('#workbench-shell')
 let workspacePreferences = null
+let companionPanel = null
+let sharedSpace = null
+let compactPanelOpen = null
+
+function activateWorkspaceView(name) {
+  document.querySelectorAll('[data-workspace-view]').forEach(button => button.classList.toggle('active', button.dataset.workspaceView === name))
+  document.querySelectorAll('[data-workspace-view-panel]').forEach(panel => panel.classList.toggle('active', panel.dataset.workspaceViewPanel === name))
+  if (name === 'companion') void companionPanel?.refresh().catch(error => showWorkspaceError(error))
+  if (name === 'shared-space') void sharedSpace?.refresh().catch(error => showWorkspaceError(error))
+}
+
+function showWorkspaceError(error) {
+  const active = document.querySelector('[data-workspace-view-panel].active .panel-error')
+  if (!active) return
+  active.hidden = false
+  active.textContent = String(error?.message || error).replace(/^Error:\s*/, '')
+}
+
+function installCompanionViews() {
+  companionPanel = mountCompanionPanel(document.querySelector('#companion-view'), window.companion)
+  sharedSpace = mountSharedSpace(document.querySelector('#shared-space-view'), {
+    ...window.companion,
+    onTogether: action => {
+      activateWorkspaceView('conversation')
+      input.value = { work: '陪我一起完成接下来的工作。', rest: '陪我安静休息一会儿。', date: '我们来安排一次约会。' }[action] || ''
+      input.focus()
+    }
+  })
+  document.querySelectorAll('[data-workspace-view]').forEach(button => button.addEventListener('click', () => activateWorkspaceView(button.dataset.workspaceView)))
+}
 
 function activateExclusiveTabs(selector, panelAttribute, activeValue) {
   document.querySelectorAll(selector).forEach(button => button.classList.toggle('active', button.dataset[activeValue] === panelAttribute))
@@ -16,12 +49,13 @@ function activateExclusiveTabs(selector, panelAttribute, activeValue) {
 function applyWorkspacePreferences(preferences) {
   workspacePreferences = preferences
   const layout = preferences.layout
+  const panels = responsivePanelState({ width: window.innerWidth, leftCollapsed: layout.leftCollapsed, rightCollapsed: layout.rightCollapsed, compactOpen: compactPanelOpen })
   document.documentElement.style.setProperty('--left-width', `${layout.leftWidth}px`)
   document.documentElement.style.setProperty('--right-width', `${layout.rightWidth}px`)
-  workbenchShell.classList.toggle('nav-collapsed', layout.leftCollapsed)
-  workbenchShell.classList.toggle('inspector-collapsed', layout.rightCollapsed)
-  document.querySelector('#toggle-workbench-nav').setAttribute('aria-pressed', String(layout.leftCollapsed))
-  document.querySelector('#toggle-workbench-inspector').setAttribute('aria-pressed', String(layout.rightCollapsed))
+  workbenchShell.classList.toggle('nav-collapsed', panels.leftCollapsed)
+  workbenchShell.classList.toggle('inspector-collapsed', panels.rightCollapsed)
+  document.querySelector('#toggle-workbench-nav').setAttribute('aria-pressed', String(panels.leftCollapsed))
+  document.querySelector('#toggle-workbench-inspector').setAttribute('aria-pressed', String(panels.rightCollapsed))
   document.body.dataset.density = layout.density
   document.querySelector('#layout-density').value = layout.density
   document.querySelector('#task-route').value = preferences.routing.taskRoute
@@ -42,6 +76,8 @@ function applyWorkspacePreferences(preferences) {
   document.querySelector('#proactive-daily-limit').value = preferences.proactive.dailyLimit
   document.querySelector('#rp-model').value = preferences.rp.model
   document.querySelector('#parameter-profile').value = preferences.rp.parameter_profile
+  document.querySelectorAll('[data-reality-capability]').forEach(select => { select.value = preferences.companion.realityLinks[select.dataset.realityCapability] })
+  document.querySelector('#reality-blocked-apps').value = preferences.companion.realityLinks.blockedApps.join('\n')
 }
 
 async function patchWorkspacePreferences(changes) {
@@ -59,8 +95,15 @@ function installWorkbenchControls() {
     document.querySelectorAll('[data-inspector-tab]').forEach(item => item.classList.toggle('active', item === button))
     document.querySelectorAll('[data-inspector-panel]').forEach(panel => panel.classList.toggle('active', panel.dataset.inspectorPanel === button.dataset.inspectorTab))
   }))
-  document.querySelector('#toggle-workbench-nav').addEventListener('click', () => patchWorkspacePreferences({ layout: { leftCollapsed: !workspacePreferences.layout.leftCollapsed } }))
-  document.querySelector('#toggle-workbench-inspector').addEventListener('click', () => patchWorkspacePreferences({ layout: { rightCollapsed: !workspacePreferences.layout.rightCollapsed } }))
+  document.querySelector('#toggle-workbench-nav').addEventListener('click', () => {
+    if (window.innerWidth <= 900) { compactPanelOpen = compactPanelOpen === 'left' ? null : 'left'; applyWorkspacePreferences(workspacePreferences) }
+    else void patchWorkspacePreferences({ layout: { leftCollapsed: !workspacePreferences.layout.leftCollapsed } })
+  })
+  document.querySelector('#toggle-workbench-inspector').addEventListener('click', () => {
+    if (window.innerWidth <= 900) { compactPanelOpen = compactPanelOpen === 'right' ? null : 'right'; applyWorkspacePreferences(workspacePreferences) }
+    else void patchWorkspacePreferences({ layout: { rightCollapsed: !workspacePreferences.layout.rightCollapsed } })
+  })
+  window.addEventListener('resize', () => { if (window.innerWidth > 900) compactPanelOpen = null; if (workspacePreferences) applyWorkspacePreferences(workspacePreferences) })
   document.querySelector('#layout-density').addEventListener('change', event => patchWorkspacePreferences({ layout: { density: event.target.value } }))
   document.querySelector('#task-route').addEventListener('change', event => patchWorkspacePreferences({ routing: { taskRoute: event.target.value } }))
   document.querySelector('#voice-route').addEventListener('change', event => patchWorkspacePreferences({ routing: { voiceRoute: event.target.value } }))
@@ -77,6 +120,15 @@ function installWorkbenchControls() {
   document.querySelector('#rp-model').addEventListener('change', event => patchWorkspacePreferences({ rp: { model: event.target.value } }))
   document.querySelector('#parameter-profile').addEventListener('change', event => patchWorkspacePreferences({ rp: { parameter_profile: event.target.value } }))
   document.querySelector('#worldbook-presets').addEventListener('change', event => patchWorkspacePreferences({ rp: { worldbook_presets: [...event.target.selectedOptions].map(option => option.value) } }))
+  document.querySelectorAll('[data-reality-capability]').forEach(select => select.addEventListener('change', async event => {
+    const realityLinks = await window.companion.setRealityLinks({ [event.target.dataset.realityCapability]: event.target.value })
+    workspacePreferences.companion.realityLinks = realityLinks
+  }))
+  document.querySelector('#reality-blocked-apps').addEventListener('change', async event => {
+    const blockedApps = event.target.value.split(/\r?\n/).map(value => value.trim()).filter(Boolean)
+    const realityLinks = await window.companion.setRealityLinks({ blockedApps })
+    workspacePreferences.companion.realityLinks = realityLinks
+  })
   document.querySelector('#reset-workbench').addEventListener('click', async () => applyWorkspacePreferences(await window.companion.resetWorkspacePreferences()))
   document.querySelector('#cancel-active-task').addEventListener('click', () => window.companion.cancelAgent())
   const bindResize = (id, side) => {
@@ -1125,6 +1177,7 @@ window.addEventListener('beforeunload', () => {
 })
 
 async function boot() {
+  installCompanionViews()
   installWorkbenchControls()
   applyWorkspacePreferences(await window.companion.getWorkspacePreferences())
   updateVoice({ type: 'stop' })

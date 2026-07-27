@@ -56,6 +56,12 @@
       </aside>
 
       <section id="workbench-conversation" class="workbench-conversation" aria-label="Agent 对话工作区">
+        <nav class="workspace-view-tabs" aria-label="工作区视图">
+          <button class="active" data-workspace-view="conversation">对话</button>
+          <button data-workspace-view="companion">伴侣</button>
+          <button data-workspace-view="shared-space">我们的空间</button>
+        </nav>
+        <div class="workspace-view active" data-workspace-view-panel="conversation">
         <div class="workspace-title">
           <div><span class="terminal-label">ACTIVE AGENT CHANNEL</span><strong>通信与执行时间线</strong></div>
           <div class="route-state"><span id="route-label">HERMES AGENT</span><span class="channel-state">SECURE LINK</span></div>
@@ -86,6 +92,9 @@
           <textarea id="input" rows="2" maxlength="8000" placeholder="向 Agent 发送消息或工具任务，Enter 发送，Shift+Enter 换行"></textarea>
           <button id="send" type="submit"><small>SEND</small><span>执行</span></button>
         </form>
+        </div>
+        <section id="companion-view" class="workspace-view companion-view" data-workspace-view-panel="companion" aria-label="伴侣状态"></section>
+        <section id="shared-space-view" class="workspace-view shared-space-view" data-workspace-view-panel="shared-space" aria-label="我们的空间" data-room-location="" data-activity-pose="" data-ambient-state=""></section>
       </section>
 
       <aside id="workbench-inspector" class="workbench-inspector" aria-label="Agent 控制与设置">
@@ -95,6 +104,7 @@
           <button data-inspector-tab="voice">语音</button>
           <button data-inspector-tab="memory">记忆</button>
           <button data-inspector-tab="proactive">主动</button>
+          <button data-inspector-tab="reality">联动</button>
           <button data-inspector-tab="customize">自定义</button>
         </nav>
         <section class="inspector-content active" data-inspector-panel="run">
@@ -117,6 +127,16 @@
           <button id="proactive-voice" class="setting-toggle" aria-pressed="false">主动消息自动朗读</button>
           <label>冷却（分钟）<input id="proactive-cooldown" type="number" min="15" max="360"></label>
           <label>每日上限<input id="proactive-daily-limit" type="number" min="1" max="12"></label>
+        </section>
+        <section class="inspector-content" data-inspector-panel="reality">
+          <p class="inspector-note">每项现实数据分别授权。本次允许在使用后自动恢复为禁止。</p>
+          <label>日历<select id="reality-calendar" data-reality-capability="calendar"><option value="denied">禁止</option><option value="once">本次允许</option><option value="always">始终允许</option></select></label>
+          <label>天气与城市<select id="reality-weather" data-reality-capability="weather"><option value="denied">禁止</option><option value="once">本次允许</option><option value="always">始终允许</option></select></label>
+          <label>当前活动<select id="reality-activity" data-reality-capability="activity"><option value="denied">禁止</option><option value="once">本次允许</option><option value="always">始终允许</option></select></label>
+          <label>屏幕摘要<select id="reality-screen" data-reality-capability="screen"><option value="denied">禁止</option><option value="once">本次允许</option><option value="always">始终允许</option></select></label>
+          <label>任务与提醒<select id="reality-tasks" data-reality-capability="tasks"><option value="denied">禁止</option><option value="once">本次允许</option><option value="always">始终允许</option></select></label>
+          <label>媒体状态<select id="reality-media" data-reality-capability="media"><option value="denied">禁止</option><option value="once">本次允许</option><option value="always">始终允许</option></select></label>
+          <label>敏感应用黑名单<textarea id="reality-blocked-apps" rows="4" placeholder="每行一个应用名称"></textarea></label>
         </section>
         <section class="inspector-content" data-inspector-panel="customize">
           <label>界面密度<select id="layout-density"><option value="compact">紧凑</option><option value="standard">标准</option><option value="comfortable">宽松</option></select></label>

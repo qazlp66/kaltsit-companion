@@ -24,13 +24,22 @@ function normalize(value) {
 }
 
 export class ProactiveStore {
-  constructor(file) {
+  constructor(file, { companionStore = null } = {}) {
     this.file = file
+    this.companionStore = companionStore
     this.queue = Promise.resolve()
   }
 
   async load() {
-    try { return normalize(JSON.parse(await readFile(this.file, 'utf8'))) } catch { return defaults() }
+    let state
+    try { state = normalize(JSON.parse(await readFile(this.file, 'utf8'))) } catch { state = defaults() }
+    if (!this.companionStore) return state
+    const core = await this.companionStore.load()
+    state.lastProactiveAt = core.proactive.lastProactiveAt
+    state.promptDay = core.proactive.promptDay
+    state.dailyCount = core.proactive.dailyCount
+    state.activityHours = [...core.proactive.activityHours]
+    return state
   }
 
   async save(state) {
@@ -39,6 +48,14 @@ export class ProactiveStore {
     const normalized = normalize(state)
     await writeFile(temp, JSON.stringify(normalized, null, 2), 'utf8')
     await rename(temp, this.file)
+    if (this.companionStore) {
+      await this.companionStore.mutate(core => {
+        core.proactive.lastProactiveAt = normalized.lastProactiveAt
+        core.proactive.promptDay = normalized.promptDay
+        core.proactive.dailyCount = normalized.dailyCount
+        core.proactive.activityHours = [...normalized.activityHours]
+      })
+    }
     return normalized
   }
 
