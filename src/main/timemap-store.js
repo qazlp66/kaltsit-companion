@@ -55,13 +55,21 @@ function normalize(value) {
 }
 
 export class TimemapStore {
-  constructor(file) {
+  constructor(file, { companionStore = null } = {}) {
     this.file = file
+    this.companionStore = companionStore
     this.queue = Promise.resolve()
   }
 
   async load() {
-    try { return normalize(JSON.parse(await readFile(this.file, 'utf8'))) } catch { return defaults() }
+    let state
+    try { state = normalize(JSON.parse(await readFile(this.file, 'utf8'))) } catch { state = defaults() }
+    if (!this.companionStore) return state
+    const core = await this.companionStore.load()
+    state.mood = Math.round(core.emotion.valence)
+    state.energy = Math.round(100 - core.emotion.fatigue)
+    state.activityHours = [...core.proactive.activityHours]
+    return state
   }
 
   async save(state) {
@@ -112,6 +120,12 @@ export class TimemapStore {
   }
 
   async recordInteraction(kind = 'chat') {
+    if (this.companionStore) {
+      const types = { chat: 'chat.completed', voice: 'voice.completed', touch: 'touch.accepted', task: 'task.completed' }
+      const type = types[kind]
+      if (type) await this.companionStore.applyEvent({ type, source: kind === 'task' ? 'tool' : 'user', scope: kind === 'task' ? 'task' : 'daily', timestamp: new Date().toISOString() })
+      return this.load()
+    }
     return this._mutate(state => {
       if (kind === 'chat' || kind === 'voice') {
         state.mood = Math.min(100, state.mood + 1.5)
@@ -138,7 +152,15 @@ export class TimemapStore {
     this.queue = this.queue.then(async () => {
       const state = await this.load()
       fn(state)
-      return this.save(state)
+      const saved = await this.save(state)
+      if (this.companionStore) {
+        await this.companionStore.mutate(core => {
+          core.proactive.activityHours = [...saved.activityHours]
+          core.proactive.dailyCount = saved.dailyCount
+          core.proactive.promptDay = saved.promptDay
+        })
+      }
+      return saved
     })
     return this.queue
   }

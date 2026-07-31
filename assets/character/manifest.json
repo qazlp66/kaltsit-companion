@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "characterId": "kaltsit-maid-cat-v1",
+  "actions": [
+    {
+      "id": "stern",
+      "label": "抱胸提醒",
+      "group": "core",
+      "file": "actions/stern.png",
+      "width": 428,
+      "height": 744,
+      "mode": "RGBA",
+      "sha256": "de99b3b11077a6181053a51b4e8b4acc4584a1e2fc99a06aa648de2bd4976d9a"
+    },
+    {
+      "id": "wave",
+      "label": "挥手欢迎",
+      "group": "core",
+      "file": "actions/wave.png",
+      "width": 430,
+      "height": 706,
+      "mode": "RGBA",
+      "sha256": "4393aff25090dc8b45b2323772bda0e3cc113f46eac239d60c011665fb04e3b3"
+    },
+    {
+      "id": "work",
+      "label": "平板工作",
+      "group": "core",
+      "file": "actions/work.png",
+      "width": 427,
+      "height": 744,
+      "mode": "RGBA",
+      "sha256": "47fea455865eac834e111f9cd2a13c66e27e4ee093cdb76a63c00261f6945ba2"
+    },
+    {
+      "id": "sleep",
+      "label": "晚安休息",
+      "group": "core",
+      "file": "actions/sleep.png",
+      "width": 430,
+      "height": 731,
+      "mode": "RGBA",
+      "sha256": "c4d20aceb5e0dc2e7b5be336b924c64147dba5b93754b9fab86d17c048549220"
+    },
+    {
+      "id": "heart",
+      "label": "害羞比心",
+      "group": "cute",
+      "file": "actions/heart.png",
+      "width": 387,
+      "height": 744,
+      "mode": "RGBA",
+      "sha256": "cda1adc3306ef1620dbcafb71e9c2e06331d247a10bdc7ecbcfef70d0825f462"
+    },
+    {
+      "id": "paw",
+      "label": "猫爪卖萌",
+      "group": "cute",
+      "file": "actions/paw.png",
+      "width": 391,
+      "height": 744,
+      "mode": "RGBA",
+      "sha256": "5ece22ab99464321f2d2897cf651b66fb97400fbdeb317c7a30b5047e777289e"
+    },
+    {
+      "id": "drink",
+      "label": "端茶休息",
+      "group": "cute",
+      "file": "actions/drink.png",
+      "width": 404,
+      "height": 744,
+      "mode": "RGBA",
+      "sha256": "7bfe6c82e470dd9b4173fc1c3ee8f70a1ffb0364d1eef54ca9c686893f8154f0"
+    },
+    {
+      "id": "cuddle",
+      "label": "拥抱安慰",
+      "group": "cute",
+      "file": "actions/cuddle.png",
+      "width": 430,
+      "height": 704,
+      "mode": "RGBA",
+      "sha256": "23b7e62edecc797ebf9dbac03e82eaefd2581a880cc8cfc0d49b81aaf62b46bc"
+    },
+    {
+      "id": "walk-left",
+      "label": "前进行走 A",
+      "group": "move",
+      "file": "actions/walk-left.png",
+      "width": 406,
+      "height": 663,
+      "mode": "RGBA",
+      "sha256": "3fec2283bd78a8f228e4850837f19dc9a2eb63b7e117abdc834c87df494bbe58"
+    },
+    {
+      "id": "walk-right",
+      "label": "前进行走 B",
+      "group": "move",
+      "file": "actions/walk-right.png",
+      "width": 430,
+      "height": 709,
+      "mode": "RGBA",
+      "sha256": "4280ef3e2cb008adb5be8730a969cee37a5db51e713e8e95d2db97fe8ce10343"
+    },
+    {
+      "id": "jump",
+      "label": "跳跃鼓劲",
+      "group": "move",
+      "file": "actions/jump.png",
+      "width": 430,
+      "height": 564,
+      "mode": "RGBA",
+      "sha256": "eb77f52b2dd67e2b6a70e6268ee87f98be2ecca8804a9ec135080291a86817f9"
+    },
+    {
+      "id": "land",
+      "label": "落地警戒",
+      "group": "move",
+      "file": "actions/land.png",
+      "width": 430,
+      "height": 534,
+      "mode": "RGBA",
+      "sha256": "15d2d48bb0e1e92c6234db6bcb4ef070f6d9e9ef56874d8aa955f2c5b9295aa7"
+    }
+  ],
+  "appearanceVariants": [
+    {
+      "id": "summer-lightweight",
+      "label": "夏日轻装形态",
+      "file": "variants/summer-lightweight-turnaround.png",
+      "views": [
+        "front",
+        "side",
+        "back"
+      ],
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGB",
+      "sha256": "f188c4b27d59d7e398d0bb537aea016784ab2cc86ead4ab0df6165e8b7b8e6ca",
+      "runtimeStatus": "pre-rig-reference"
+    },
+    {
+      "id": "cheongsam-evening",
+      "label": "中式礼服形态",
+      "file": "variants/cheongsam-evening-turnaround.png",
+      "views": [
+        "front",
+        "side",
+        "back"
+      ],
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGB",
+      "sha256": "e0edef81e974a45d9ae5bf131685507ee2e4d18e6c07a55c6b05a1c6a73bd352",
+      "runtimeStatus": "pre-rig-reference"
+    }
+  ],
+  "notes": [
+    "Action PNGs are runtime-ready transparent sprite fallbacks.",
+    "Appearance turnarounds are approved pre-rig references; runtime Live2D switching still requires layered PSD, Cubism rigging and export."
+  ]
+}

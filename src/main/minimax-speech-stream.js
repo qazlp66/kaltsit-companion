@@ -9,6 +9,15 @@ export function normalizeMiniMaxWsEndpoint(baseUrl = '') {
   return `${origin}/ws/v1/t2a_v2`
 }
 
+export function miniMaxOptionsForPresentation(presentation = {}) {
+  const tts = presentation?.tts || {}
+  const emotion = ['happy', 'sad', 'angry', 'fearful', 'surprised', 'calm', 'auto'].includes(tts.emotion) ? tts.emotion : 'auto'
+  const speed = Math.max(0.8, Math.min(1.2, Number(tts.speed) || 1))
+  const pitch = Math.max(-12, Math.min(12, Number(tts.pitch) || 0))
+  const vol = Math.max(0.1, Math.min(10, Number(tts.vol) || 1))
+  return { emotion, speed, pitch, vol }
+}
+
 export class MiniMaxSpeechStream {
   constructor({ apiKey, endpoint, model = 'speech-2.8-turbo', voiceId, emotion = 'auto', WebSocketImpl = DefaultWebSocket } = {}) {
     this.apiKey = String(apiKey || '')

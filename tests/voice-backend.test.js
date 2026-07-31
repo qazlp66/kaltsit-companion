@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { readFile } from 'node:fs/promises'
-import { extensionForMime, normalizeTranscriptionText, resolveVoiceTools, selectTranscriptionModel, validateAudioPayload } from '../src/main/voice-backend.js'
+import { extensionForMime, inferSpeechProsody, isCompleteTranscriptionModel, normalizeTranscriptionText, resolveVoiceTools, selectTranscriptionModel, validateAudioPayload } from '../src/main/voice-backend.js'
 
 test('voice backend maps browser audio MIME types to safe file extensions', () => {
   assert.equal(extensionForMime('audio/webm;codecs=opus'), '.webm')
@@ -31,9 +31,26 @@ test('voice transcription preserves Chinese text and repairs the configured pers
   assert.equal(normalizeTranscriptionText('今天测试语音识别'), '今天测试语音识别')
 })
 
-test('voice backend prefers a complete local small model and safely falls back to base', () => {
-  assert.equal(selectTranscriptionModel('models', path => /small[\\/]model\.bin$/.test(path)), 'small')
-  assert.equal(selectTranscriptionModel('models', () => false), 'base')
+test('speech prosody uses restrained but audible character emotions from full intent', () => {
+  assert.deepEqual(inferSpeechProsody('博士，任务完成了。我很高兴你平安回来。'), { emotion: 'happy', speed: 1, pitch: 1, vol: 1.03 })
+  assert.deepEqual(inferSpeechProsody('警告。立刻停下，这会危及你的生命。'), { emotion: 'angry', speed: 0.94, pitch: -2, vol: 1.08 })
+  assert.deepEqual(inferSpeechProsody('我很遗憾。她已经离开了。'), { emotion: 'sad', speed: 0.9, pitch: -2, vol: 0.96 })
+  assert.deepEqual(inferSpeechProsody('辛苦了，先休息。我会留在这里。'), { emotion: 'auto', speed: 0.93, pitch: -1, vol: 0.99 })
+  assert.deepEqual(inferSpeechProsody('开始分析当前任务。'), { emotion: 'auto', speed: 0.97, pitch: 0, vol: 1 })
+})
+
+test('voice backend rejects Git LFS pointer stubs and prefers a complete local model', () => {
+  const files = new Map([
+    ['models\\small\\config.json', 1000],
+    ['models\\small\\model.bin', 250_000_000],
+    ['models\\base\\config.json', 1000],
+    ['models\\base\\model.bin', 134]
+  ])
+  const statSync = path => ({ isFile: () => files.has(path), size: files.get(path) || 0 })
+  assert.equal(isCompleteTranscriptionModel('models\\small', statSync), true)
+  assert.equal(isCompleteTranscriptionModel('models\\base', statSync), false)
+  assert.equal(selectTranscriptionModel('models', statSync), 'small')
+  assert.equal(selectTranscriptionModel('models', () => { throw new Error('missing') }), null)
 })
 
 test('persistent Whisper worker uses deterministic Chinese decoding without prompt injection', async () => {

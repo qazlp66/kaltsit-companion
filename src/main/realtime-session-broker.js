@@ -31,7 +31,7 @@ export class RealtimeSessionBroker {
     }
   }
 
-  async createSession({ instructions = '' } = {}) {
+  async createSession({ instructions = '', voicePreferences = {} } = {}) {
     if (typeof this.fetchImpl !== 'function') throw new Error('OpenAI Realtime transport is unavailable')
     const attempts = this.pool?.snapshot?.().total || 0
     if (!attempts) throw new Error('没有可用的 OpenAI Realtime 凭证')
@@ -41,7 +41,7 @@ export class RealtimeSessionBroker {
       const credential = this.pool.acquire()
       if (!credential) break
       try {
-        const config = buildRealtimeSessionConfig({ model: this.model, instructions })
+        const config = buildRealtimeSessionConfig({ model: this.model, instructions, voicePreferences })
         const response = await this.fetchImpl(CLIENT_SECRET_URL, {
           method: 'POST',
           headers: {

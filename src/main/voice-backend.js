@@ -1,6 +1,6 @@
 import { spawn } from 'node:child_process'
 import { createHash, randomUUID } from 'node:crypto'
-import { existsSync } from 'node:fs'
+import { existsSync, statSync } from 'node:fs'
 import { mkdir, readFile, unlink, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -21,16 +21,29 @@ export function normalizeTranscriptionText(value) {
 }
 
 export function inferSpeechProsody(value) {
-  const text = String(value || '')
-  if (/警告|危险|立即停止|严重错误|不可以/.test(text)) return { emotion: 'auto', speed: 0.98, pitch: -1, vol: 1.04 }
-  if (/哈哈|开心|高兴|太好了|恭喜|喜欢|欢迎/.test(text)) return { emotion: 'auto', speed: 1.02, pitch: 1, vol: 1.01 }
-  if (/抱歉|难过|遗憾|失望|辛苦|疲惫|别怕/.test(text)) return { emotion: 'auto', speed: 0.94, pitch: -1, vol: 0.98 }
-  if (/真的吗|竟然|居然|没想到|怎么会/.test(text)) return { emotion: 'auto', speed: 1.01, pitch: 1, vol: 1 }
-  return { emotion: 'auto', speed: 0.98, pitch: 0, vol: 1 }
+  const text = String(value || '').replace(/\s+/g, '')
+  if (/警告|危险|立刻停下|立即停止|危及|严重错误|绝对不可以/.test(text)) return { emotion: 'angry', speed: 0.94, pitch: -2, vol: 1.08 }
+  if (/很遗憾|已经离开|没能救|失去|牺牲|去世/.test(text)) return { emotion: 'sad', speed: 0.9, pitch: -2, vol: 0.96 }
+  if (/很高兴|平安回来|太好了|值得庆祝|做得很好|我为你高兴/.test(text)) return { emotion: 'happy', speed: 1, pitch: 1, vol: 1.03 }
+  if (/辛苦了|先休息|别怕|我会留在这里|慢慢来|不用勉强/.test(text)) return { emotion: 'auto', speed: 0.93, pitch: -1, vol: 0.99 }
+  if (/真的吗|竟然|居然|没想到|怎么会/.test(text)) return { emotion: 'auto', speed: 0.99, pitch: 1, vol: 1.01 }
+  return { emotion: 'auto', speed: 0.97, pitch: 0, vol: 1 }
 }
 
-export function selectTranscriptionModel(modelDir, exists = existsSync) {
-  return exists(join(modelDir, 'small', 'model.bin')) ? 'small' : 'base'
+export function isCompleteTranscriptionModel(modelPath, stat = statSync) {
+  try {
+    const config = stat(join(modelPath, 'config.json'))
+    const binary = stat(join(modelPath, 'model.bin'))
+    return config.isFile() && binary.isFile() && binary.size >= 1_000_000
+  } catch {
+    return false
+  }
+}
+
+export function selectTranscriptionModel(modelDir, stat = statSync) {
+  if (isCompleteTranscriptionModel(join(modelDir, 'small'), stat)) return 'small'
+  if (isCompleteTranscriptionModel(join(modelDir, 'base'), stat)) return 'base'
+  return null
 }
 
 export function extensionForMime(mime = '') {
@@ -145,25 +158,25 @@ export class VoiceBackend {
     this.transcribeScript = join(root, 'scripts', 'transcribe_audio.py')
     this.transcribeWorkerScript = join(root, 'scripts', 'transcribe_worker.py')
     this.asrModel = selectTranscriptionModel(this.modelDir)
-    this.transcriber = new PersistentTranscriber({
+    this.transcriber = this.asrModel ? new PersistentTranscriber({
       python: this.tools.python,
       script: this.transcribeWorkerScript,
       modelDir: this.modelDir,
       model: this.asrModel,
       spawnImpl,
       env: { ...process.env, PYTHONPATH: '', HF_ENDPOINT: env.HF_ENDPOINT || 'https://hf-mirror.com' }
-    })
+    }) : null
   }
 
   capabilities() {
-    const asr = existsSync(this.tools.python) && existsSync(this.transcribeWorkerScript)
+    const asr = Boolean(this.asrModel && existsSync(this.tools.python) && existsSync(this.transcribeWorkerScript))
     const edgeAvailable = Boolean(this.edgeSynthesizer) || existsSync(this.tools.edgeTts)
     const ttsEngine = this.minimax.configured ? `MiniMax ${this.minimax.model}` : 'Edge TTS'
     return {
       asr,
       tts: this.minimax.configured || edgeAvailable,
       engine: `faster-whisper + ${ttsEngine}`,
-      asrEngine: `faster-whisper-${this.asrModel}`,
+      asrEngine: this.asrModel ? `faster-whisper-${this.asrModel}` : null,
       ttsEngine: this.minimax.configured ? `minimax-${this.minimax.model}` : 'edge-tts',
       realtimeTts: this.minimax.configured,
       realtimeTtsEngine: this.minimax.configured ? `minimax-${this.minimax.realtimeModel}-websocket` : null,
@@ -173,6 +186,7 @@ export class VoiceBackend {
   }
 
   async transcribe(value, mimeType = 'audio/webm') {
+    if (!this.transcriber) throw new Error('本地语音模型不完整，请重新安装语音模型')
     const buffer = validateAudioPayload(value)
     await mkdir(this.tempDir, { recursive: true })
     const audioPath = join(this.tempDir, `${randomUUID()}${extensionForMime(mimeType)}`)
@@ -188,7 +202,7 @@ export class VoiceBackend {
   }
 
   warmup() {
-    return this.transcriber.start()
+    return this.transcriber ? this.transcriber.start() : Promise.resolve(false)
   }
 
   dispose() {

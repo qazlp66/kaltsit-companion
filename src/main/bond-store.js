@@ -3,17 +3,27 @@ import { dirname } from 'node:path'
 import { normalizeBondState } from '../core/bond-state.js'
 
 export class BondStore {
-  constructor(filePath) {
+  constructor(filePath, { companionStore = null } = {}) {
     this.filePath = filePath
+    this.companionStore = companionStore
   }
 
   async load() {
+    let legacy
     try {
       const raw = JSON.parse(await readFile(this.filePath, 'utf8'))
-      return normalizeBondState(raw)
+      legacy = normalizeBondState(raw)
     } catch {
-      return normalizeBondState()
+      legacy = normalizeBondState()
     }
+    if (!this.companionStore) return legacy
+    const core = await this.companionStore.load()
+    return normalizeBondState({
+      ...legacy,
+      trust: Math.round(core.relationship.affection * 10),
+      mood: Math.round(core.emotion.valence),
+      energy: Math.round(100 - core.emotion.fatigue)
+    })
   }
 
   async save(input) {

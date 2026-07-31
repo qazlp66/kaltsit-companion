@@ -33,3 +33,11 @@ test('chat renderer keeps provider keys in main and supports realtime Turbo outp
   assert.match(appSource, /synthesizeSpeech/)
   assert.doesNotMatch(appSource, /OPENAI_API_KEY|OPENAI_REALTIME_API_KEY|MINIMAX_API_KEY/)
 })
+
+test('local VAD uses persisted silence and noise-gate preferences instead of hard-coded values', () => {
+  assert.match(appSource, /createListeningVad\(preferences\s*=\s*workspacePreferences\)/)
+  assert.match(appSource, /silenceMs:\s*preferences\?\.voice\?\.silenceMs/)
+  assert.match(appSource, /threshold:\s*preferences\?\.voice\?\.noiseGate/)
+  assert.match(appSource, /vad\s*=\s*createListeningVad\(workspacePreferences\)/)
+  assert.doesNotMatch(appSource, /const vad = createAudioTurnDetector\(\{ threshold: 0\.012, minSpeechMs: 240, silenceMs: 700/)
+})

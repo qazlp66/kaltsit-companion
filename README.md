@@ -134,3 +134,11 @@ Hermes 多实例集成源文件位于：
 integrations/hermes/desktop/plugin.js
 integrations/hermes/dashboard/plugin_api.py
 ```
+
+## 项目架构文档
+
+完整的系统分层、模块职责、数据流、目录、完成度及 Companion Core 后续框架见：
+
+```text
+docs/PROJECT-FRAMEWORK.md
+```

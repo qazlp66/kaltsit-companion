@@ -1,5 +1,6 @@
 const MINUTE = 60_000
 const HOUR = 60 * MINUTE
+import { choosePartnerProactiveAction } from './partner-proactive-policy.js'
 
 function time(value) {
   const parsed = new Date(value).getTime()
@@ -27,6 +28,10 @@ function parseEntryTime(timeStr, now) {
 }
 
 export function chooseProactiveAction(input = {}) {
+  if (input.companion && typeof input.companion === 'object') {
+    const selected = choosePartnerProactiveAction({ ...input, ...input.companion })
+    return selected ? { ...selected, type: `partner.${selected.category}`, priority: selected.category === 'care' ? 'normal' : 'low', message: selected.opening } : null
+  }
   const now = time(input.now || new Date())
   if (!now) return null
   const hour = localHour(now, input.timezoneOffsetMinutes)

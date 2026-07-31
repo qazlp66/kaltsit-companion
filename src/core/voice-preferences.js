@@ -1,8 +1,8 @@
 const clamp = (value, min, max, fallback) => { const n = Number(value); return Number.isFinite(n) ? Math.max(min, Math.min(max, n)) : fallback }
 export function normalizeVoicePreferences(value = {}) {
   return {
-    silenceMs: Math.round(clamp(value.silenceMs, 300, 2000, 700)),
-    prerollMs: Math.round(clamp(value.prerollMs, 100, 800, 300)),
+    silenceMs: Math.round(clamp(value.silenceMs, 300, 2000, 1100)),
+    prerollMs: Math.round(clamp(value.prerollMs, 100, 800, 450)),
     noiseGate: clamp(value.noiseGate, 0.005, 0.08, 0.018),
     bargeIn: value.bargeIn === undefined ? true : Boolean(value.bargeIn),
     bargeThreshold: clamp(value.bargeThreshold, 0.008, 0.08, 0.012),

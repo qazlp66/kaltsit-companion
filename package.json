@@ -28,10 +28,19 @@
     ],
     "asarUnpack": [
       "scripts/**/*",
-      "models/**/*"
+      "models/**/*",
+      "assets/spine/**/*.skel",
+      "assets/spine/**/*.atlas",
+      "assets/spine/**/*.png",
+      "src/renderer/vendor/pixi-unsafe-eval.min.js",
+      "src/renderer/vendor/spine-base.js",
+      "src/renderer/vendor/spine-runtime-3.8.js"
     ],
     "extraResources": [
-      { "from": "scripts/active_window.py", "to": "scripts/active_window.py" }
+      {
+        "from": "scripts/active_window.py",
+        "to": "scripts/active_window.py"
+      }
     ],
     "win": {
       "icon": "assets/icon.ico",
@@ -55,6 +64,8 @@
     "node": ">=22"
   },
   "dependencies": {
+    "@pixi-spine/runtime-3.8": "^3.1.2",
+    "@pixi/unsafe-eval": "^6.5.10",
     "jszip": "^3.10.1",
     "pixi-live2d-display": "^0.4.0",
     "pixi.js": "^6.5.10",

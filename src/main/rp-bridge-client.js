@@ -1,5 +1,15 @@
 const DEFAULT_TIMEOUT_MS = 30_000
 
+function normalizeRpSettings(value) {
+  if (!value || typeof value !== 'object') return value
+  const source = Array.isArray(value.worldbook_presets)
+    ? value.worldbook_presets
+    : (value.worldbook_preset ? [value.worldbook_preset] : [])
+  const worldbookPresets = [...new Set(source.map(item => String(item || '').trim()).filter(Boolean))]
+  const { worldbook_preset: _legacyWorldbook, ...settings } = value
+  return { ...settings, worldbook_presets: worldbookPresets }
+}
+
 function sanitizeUrl(url) {
   return String(url || '').replace(/\/$/, '')
 }
@@ -35,7 +45,7 @@ export class RPBridgeClient {
         adult_confirmed: true,
         messages,
         body_profile: bodyProfile,
-        rp_settings: rpSettings
+        rp_settings: normalizeRpSettings(rpSettings)
       }),
       signal: AbortSignal.timeout(120_000)
     })

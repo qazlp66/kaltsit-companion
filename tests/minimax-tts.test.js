@@ -5,9 +5,9 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { VoiceBackend, inferSpeechProsody, minimaxConfigFromEnv } from '../src/main/voice-backend.js'
 
-test('speech prosody uses subtle curves while keeping MiniMax emotion automatic', () => {
-  assert.deepEqual(inferSpeechProsody('太好了，欢迎回来。'), { emotion: 'auto', speed: 1.02, pitch: 1, vol: 1.01 })
-  assert.deepEqual(inferSpeechProsody('辛苦了，别怕。'), { emotion: 'auto', speed: 0.94, pitch: -1, vol: 0.98 })
+test('speech prosody uses restrained character emotion and gentle care curves', () => {
+  assert.deepEqual(inferSpeechProsody('太好了，欢迎回来。'), { emotion: 'happy', speed: 1, pitch: 1, vol: 1.03 })
+  assert.deepEqual(inferSpeechProsody('辛苦了，别怕。'), { emotion: 'auto', speed: 0.93, pitch: -1, vol: 0.99 })
   assert.equal(inferSpeechProsody('今天继续工作。').emotion, 'auto')
 })
 
@@ -49,8 +49,8 @@ test('voice backend uses MiniMax cloned voice and persists returned MP3', async 
     assert.equal((await readFile(new URL(result.url))).toString(), 'ID3-real-audio')
     const body = JSON.parse(calls[0].init.body)
     assert.equal(body.voice_setting.voice_id, 'kaltsit_esperanta_cn_20260720')
-    assert.equal(body.voice_setting.emotion, undefined)
-    assert.equal(body.voice_setting.speed, 1.02)
+    assert.equal(body.voice_setting.emotion, 'happy')
+    assert.equal(body.voice_setting.speed, 1)
     assert.equal(calls[0].init.headers.Authorization, 'Bearer secret-key')
   } finally {
     await rm(dir, { recursive: true, force: true })
